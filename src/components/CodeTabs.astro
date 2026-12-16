@@ -1,0 +1,43 @@
+---
+import CodeBlock from './CodeBlock.astro'
+import type { Snippet } from '../data/components'
+
+interface Props {
+  snippets: Snippet[]
+  id: string
+}
+
+const { snippets, id } = Astro.props
+---
+
+<div class="code-tabs" data-code-tabs>
+  <div class="code-tabs__bar" role="tablist" aria-label="Source files">
+    {snippets.map((snippet, index) => (
+      <button
+        class="code-tab"
+        type="button"
+        role="tab"
+        id={`${id}-tab-${index}`}
+        aria-controls={`${id}-panel-${index}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        data-code-tab
+      >
+        {snippet.title ?? snippet.lang}
+      </button>
+    ))}
+  </div>
+
+  {snippets.map((snippet, index) => (
+    <div
+      class="code-tab-panel"
+      role="tabpanel"
+      id={`${id}-panel-${index}`}
+      aria-labelledby={`${id}-tab-${index}`}
+      hidden={index !== 0}
+      data-code-panel
+    >
+      <CodeBlock code={snippet.code} lang={snippet.lang} title={snippet.title} />
+    </div>
+  ))}
+</div>

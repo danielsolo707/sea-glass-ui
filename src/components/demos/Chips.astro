@@ -1,0 +1,17 @@
+---
+const chips = [
+  { label: 'Tidal patterns', count: '12', pressed: false },
+  { label: 'Sea glass colors', count: '8', pressed: true },
+  { label: 'Field notes', count: '', pressed: false },
+  { label: 'Sound design', count: '', pressed: false },
+]
+---
+
+<div class="g-chips" data-chips role="group" aria-label="Filter field notes">
+  {chips.map((chip) => (
+    <button class="g-chip" type="button" aria-pressed={chip.pressed ? 'true' : 'false'}>
+      {chip.label}
+      {chip.count && <span class="g-chip__count" aria-hidden="true">{chip.count}</span>}
+    </button>
+  ))}
+</div>

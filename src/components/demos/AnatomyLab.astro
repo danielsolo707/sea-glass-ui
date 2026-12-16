@@ -1,0 +1,109 @@
+---
+import Icon from '../Icon.astro'
+
+interface Props {
+  eyebrow?: string
+  title?: string
+  text?: string
+  compact?: boolean
+  ctaHref?: string
+  ctaLabel?: string
+}
+
+const {
+  eyebrow = 'The material',
+  title = 'Eight things light does to glass.',
+  text = 'Remove any one layer and the illusion collapses into flat glassmorphism. Toggle any layer below to inspect the live CSS stack.',
+  compact = false,
+  ctaHref = '',
+  ctaLabel = 'Read the light notes',
+} = Astro.props
+
+const layers = [
+  { key: 'spec', name: 'Directional catchlight', desc: 'cursor-tracked specular hotspot', color: '#ffffff' },
+  { key: 'haze', name: 'Subsurface haze', desc: 'wide milky inner bloom', color: '#f3f7f4' },
+  { key: 'pigment', name: 'Pigment body', desc: '170° pale-to-rich gradient', color: 'var(--sg-mint-b)' },
+  { key: 'caustic', name: 'Caustic light bleed', desc: 'colored refraction on tabletop', color: 'var(--sg-amber-b)' },
+  { key: 'bevel', name: 'Tumbled bevel', desc: 'sunlit rim + luminous far edge', color: '#ffffff' },
+  { key: 'shadow', name: 'Three-stage shadows', desc: 'contact · direction · ambient', color: 'var(--ink)' },
+  { key: 'grain', name: 'Procedural frost', desc: 'three inline SVG noise fields', color: '#ffffff' },
+  { key: 'wobble', name: 'Pebble geometry', desc: 'asymmetric hand-tumbled radii', color: 'var(--sg-coral-b)' },
+]
+---
+
+<div class={`anatomy ${compact ? 'anatomy--compact' : ''}`} data-anatomy>
+  {!compact && (
+    <div class="anatomy__copy">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      <p>{text}</p>
+
+      <div class="layer-list" role="group" aria-label="Optical layers">
+        {layers.map((layer, index) => (
+          <button
+            class="layer-row"
+            type="button"
+            data-layer-toggle={layer.key}
+            aria-pressed="true"
+          >
+            <span class="layer-row__num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="layer-row__swatch" style={`--layer-color: ${layer.color}`} aria-hidden="true"></span>
+            <span class="layer-row__name">{layer.name}</span>
+            <span class="layer-row__desc">{layer.desc}</span>
+            <span class="layer-row__switch" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+      <div class="anatomy__foot">
+        <span class="layer-list__reset">8 of 8 layers on · click to remove one</span>
+        {ctaHref && (
+          <a class="section-head__link" href={ctaHref}>
+            {ctaLabel}
+            <Icon name="arrow-up-right" />
+          </a>
+        )}
+      </div>
+    </div>
+  )}
+
+  <div class="layer-lab" data-layer-lab>
+    <div class="layer-lab__toolbar" role="group" aria-label="Layer presets">
+      <button type="button" data-layer-preset="all" aria-pressed="true">All 8</button>
+      <button type="button" data-layer-preset="bare" aria-pressed="false">Bare</button>
+    </div>
+
+    <div class="layer-lab__stage">
+      <div class="lab-piece" aria-hidden="true">
+        <div class="lab-piece__layer lab-piece__shadow"></div>
+        <div class="lab-piece__layer lab-piece__caustic"></div>
+        <div class="lab-piece__layer lab-piece__pigment"></div>
+        <div class="lab-piece__layer lab-piece__haze"></div>
+        <div class="lab-piece__layer lab-piece__spec"></div>
+        <div class="lab-piece__layer lab-piece__bevel"></div>
+        <div class="lab-piece__layer lab-piece__grain"></div>
+        <div class="lab-piece__content">
+          <Icon name="waves" />
+          Sea glass
+        </div>
+      </div>
+
+      <span class="layer-lab__note">Live CSS · no images</span>
+    </div>
+  </div>
+
+  {compact && (
+    <div class="layer-pills" role="group" aria-label="Optical layers">
+      {layers.map((layer) => (
+        <button
+          class="layer-pill"
+          type="button"
+          data-layer-toggle={layer.key}
+          aria-pressed="true"
+        >
+          <span class="layer-row__swatch" style={`--layer-color: ${layer.color}`} aria-hidden="true"></span>
+          <span>{layer.name}</span>
+        </button>
+      ))}
+    </div>
+  )}
+</div>

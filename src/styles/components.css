@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Sea Glass UI — site demo scaffolding & compact gallery vignettes
+   The distributable .g-* recipes live in sea-glass.components.template.css.
+   ========================================================================== */
+
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.demo-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 54%, transparent);
+  text-align: center;
+}
+
+.demo-frame {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Compact gallery vignettes ----------------------------------------------- */
+
+.mini-player {
+  width: 100%;
+  max-width: 312px;
+  --sg-r: 24px;
+  --sg-s: 0.7;
+  padding: 15px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+}
+
+.mini-player__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mini-player__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.mini-player__art {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px 10px 13px 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 8%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(160deg, var(--sg-amber-a), var(--sg-amber-b));
+  color: var(--sg-amber-i);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 4px 10px -5px rgba(94, 52, 10, 0.45);
+}
+
+.mini-player__art svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mini-player.is-playing .mini-player__art svg {
+  animation: g-art-wobble 3.4s ease-in-out infinite;
+}
+
+.mini-player__title {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 58, 'WONK' 1;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.mini-player__sub {
+  font-size: 10.5px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.mini-player__play {
+  position: relative;
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 75% 85% at 32% 10%, #ffffff, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78));
+  color: inherit;
+  box-shadow:
+    0 3px 8px -2px color-mix(in srgb, currentColor 36%, transparent),
+    inset 0 1.5px 2px #ffffff;
+  flex: none;
+  transition: scale var(--sg-t-pop) var(--sg-spring-pop), border-radius var(--sg-t-pop) var(--sg-spring-pop);
+}
+
+.mini-player__play:hover {
+  scale: 1.07;
+}
+
+.mini-player__play:active {
+  scale: 0.9;
+}
+
+.mini-player__play svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  transition: scale var(--sg-t-pop) var(--sg-spring-pop), rotate var(--sg-t-pop) var(--sg-spring-pop), opacity 0.16s ease;
+}
+
+.mini-player__play .ic-pause {
+  scale: 0.3;
+  rotate: -70deg;
+  opacity: 0;
+}
+
+.mini-player.is-playing .mini-player__play {
+  border-radius: 12px;
+}
+
+.mini-player.is-playing .mini-player__play .ic-pause {
+  scale: 1;
+  rotate: 0deg;
+  opacity: 1;
+}
+
+.mini-player.is-playing .mini-player__play .ic-play {
+  scale: 0.3;
+  rotate: 70deg;
+  opacity: 0;
+}
+
+.mini-player__bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-player__time {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+  flex: none;
+}
+
+.mini-wave {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.mini-wave i {
+  flex: 1;
+  min-width: 2px;
+  height: calc(5px + var(--h) * 16px);
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.32;
+  transition: opacity 0.25s ease;
+}
+
+.mini-wave i.is-played {
+  opacity: 0.85;
+}
+
+.mini-player.is-playing .mini-wave i {
+  animation: g-wave 0.82s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.09s);
+}
+
+.mini-search {
+  width: 100%;
+  max-width: 310px;
+  --sg-r: 22px;
+  height: 48px;
+  padding: 0 7px 0 15px;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.mini-search svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.75;
+  flex: none;
+}
+
+.mini-search__ai {
+  margin-left: auto;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82));
+  box-shadow: 0 2px 6px -2px rgba(30, 40, 50, 0.35), inset 0 1px 1px #fff;
+  transition: scale var(--sg-t-pop) var(--sg-spring-pop);
+}
+
+.mini-search__ai:hover {
+  scale: 1.05;
+}
+
+.mini-search__ai svg {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+}
+
+.mini-toggle-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mini-slider {
+  max-width: 280px;
+}
+
+.mini-chips {
+  max-width: 280px;
+}
+
+.mini-chips .g-chip {
+  height: 31px;
+  font-size: 11.5px;
+  padding: 0 11px;
+}
+
+.mini-nav {
+  max-width: 256px;
+  height: 50px;
+}
+
+.mini-nav .g-nav__btn {
+  width: 40px;
+  height: 40px;
+}
+
+.mini-nav .g-nav__btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mini-nav .g-nav__puck {
+  top: 5px;
+  left: 5px;
+  width: 40px;
+  height: 40px;
+}
+
+.mini-card {
+  max-width: 290px;
+  padding: 16px;
+}
+
+.mini-theme {
+  height: 40px;
+  padding: 4px 7px;
+}
+
+.mini-theme .g-theme-pill__swatch {
+  width: 25px;
+  height: 25px;
+}
+
+.mini-tabs .g-tabs__tab {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.mini-fab {
+  gap: 7px;
+}
+
+.mini-fab .g-fab__menu {
+  gap: 6px;
+}
+
+.mini-fab .g-fab__item {
+  height: 36px;
+  padding: 0 13px 0 11px;
+  font-size: 12px;
+  --sg-r: 18px;
+}
+
+.mini-fab .g-fab__item svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mini-fab .g-fab__btn {
+  width: 48px;
+  height: 48px;
+  --sg-r: 17px;
+}
+
+.mini-fab.is-open .g-fab__btn {
+  --sg-r: 24px;
+}
+
+.mini-fab .g-fab__btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Hero player bars -------------------------------------------------------- */
+
+.hero-player .hero-wave i {
+  height: calc(5px + var(--h) * 19px);
+}

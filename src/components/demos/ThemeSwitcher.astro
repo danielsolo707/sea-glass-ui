@@ -1,0 +1,36 @@
+---
+import { THEMES } from '../../data/themes.mjs'
+---
+
+<div class="demo-stack" data-theme-demo>
+  <div class="g-theme-pill sg sg--white" role="group" aria-label="Theme">
+    {THEMES.map((theme) => {
+      const swatchPairs: Record<string, [string, string]> = {
+        sea: [theme.slots.mint[1], theme.slots.coral[1]],
+        dune: [theme.slots.mint[1], theme.slots.amber[1]],
+        mineral: [theme.slots.blue[1], theme.slots.gray[1]],
+      }
+      const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+      return (
+        <button
+          class="g-theme-pill__swatch"
+          type="button"
+          data-theme-value={theme.id}
+          aria-pressed={theme.id === 'sea' ? 'true' : 'false'}
+          aria-label={theme.name}
+          title={theme.name}
+          style={`--a: ${a}; --b: ${b}`}
+        ></button>
+      )
+    })}
+  </div>
+
+  <div class="demo-row">
+    <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm" type="button">Mint</button>
+    <button class="sg sg--coral sg--button sg--ripple g-btn g-btn--sm" type="button">Coral</button>
+    <button class="sg sg--blue sg--button sg--ripple g-btn g-btn--sm" type="button">Blue</button>
+    <button class="g-chip" type="button" data-toggle aria-pressed="false">Tactile chip</button>
+  </div>
+
+  <span class="demo-label" data-theme-name>Sea glass · applied to the page</span>
+</div>

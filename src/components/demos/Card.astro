@@ -1,0 +1,57 @@
+---
+import Icon from '../Icon.astro'
+
+const menuId = `sg-card-menu-${Math.random().toString(36).slice(2, 7)}`
+---
+
+<article class="g-card sg sg--card">
+  <div class="g-card__top">
+    <div class="g-card__icon" aria-hidden="true"><Icon name="book" /></div>
+    <div>
+      <h3 class="g-card__title">Tide pool study</h3>
+      <p class="g-card__sub">Field notes · 04</p>
+    </div>
+
+    <div class="g-card__menu">
+      <button
+        class="g-card__more"
+        type="button"
+        aria-label="Project actions"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        data-card-more
+      >
+        <Icon name="more-horizontal" />
+      </button>
+      <div class="g-card__pop" id={menuId} role="menu" hidden>
+        <button type="button" role="menuitem" data-card-action="Duplicate">Duplicate</button>
+        <button type="button" role="menuitem" data-card-action="Export">Export notes</button>
+        <button type="button" role="menuitem" data-card-action="Archive">Archive</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="g-card__body">
+    Six pigments sampled at the morning low tide, with the caustic shadows measured
+    at three sun angles.
+  </p>
+
+  <div class="g-card__tags">
+    <span class="g-card__tag">Color</span>
+    <span class="g-card__tag">Optics</span>
+    <span class="g-card__tag">Field</span>
+  </div>
+
+  <div class="g-card__foot">
+    <div class="g-card__avatars" aria-hidden="true">
+      <span class="g-card__avatar"></span>
+      <span class="g-card__avatar"></span>
+      <span class="g-card__avatar"></span>
+    </div>
+    <span class="g-card__sub">3 collaborators</span>
+    <button class="g-card__cta" type="button" data-card-open>
+      Open <Icon name="arrow-up-right" />
+    </button>
+  </div>
+</article>

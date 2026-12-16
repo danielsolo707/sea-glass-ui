@@ -1,0 +1,44 @@
+---
+import Icon from '../Icon.astro'
+---
+
+<div class="demo-row demo-row--toggles">
+  <div class="toggle-item">
+    <button
+      class="sg sg--gray sg--button sg--ripple g-toggle"
+      type="button"
+      data-dusk-toggle
+      aria-pressed="false"
+      aria-label="Dusk mode"
+    >
+      <Icon name="moon" />
+    </button>
+    <span class="demo-label">Dusk</span>
+  </div>
+
+  <div class="toggle-item">
+    <button
+      class="sg sg--mint sg--button sg--ripple g-toggle"
+      type="button"
+      data-toggle
+      aria-pressed="false"
+      aria-label="Notifications"
+    >
+      <Icon name="bell" />
+    </button>
+    <span class="demo-label">Alerts</span>
+  </div>
+
+  <div class="toggle-item">
+    <button
+      class="sg sg--blue sg--button sg--ripple g-toggle"
+      type="button"
+      data-toggle
+      aria-pressed="true"
+      aria-label="Wi-Fi"
+    >
+      <Icon name="wifi" />
+    </button>
+    <span class="demo-label">Wi-Fi</span>
+  </div>
+</div>

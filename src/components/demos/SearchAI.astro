@@ -1,0 +1,105 @@
+---
+import Icon from '../Icon.astro'
+
+const uid = `sg-ai-${Math.random().toString(36).slice(2, 7)}`
+
+const prompts = [
+  {
+    question: 'How does the light move?',
+    answer:
+      'One pointer listener writes two custom properties, --sg-sx and --sg-sy. Every shadow and catchlight is computed from them, so the whole page shares a single light source. The values are eased at 0.14 per frame, which is why the light drifts toward the cursor instead of snapping to it.',
+  },
+  {
+    question: 'Which themes exist?',
+    answer:
+      'Sea, Dune and Mineral — three distinct rooms carrying the same twelve semantic slots, so a component never hard-codes a color. Theme Studio lets you edit every pigment, auto-fix contrast and export CSS, Tailwind v4 or JSON.',
+  },
+  {
+    question: 'Is there a React version?',
+    answer:
+      'No wrapper ships in 1.0.0, and the CSS is deliberately the source of truth. In React you use className and keep the same classes; in Vue, class. Wrappers are on the roadmap, but the material will never depend on one.',
+  },
+]
+
+const fallback =
+  'This is a local demo reply. In a real product you would stream from your model here, keep the stop control visible and announce the answer with aria-live. The pattern worth copying is the interaction: one glass surface that unfolds from a search field into an answer.'
+---
+
+<div
+  class="g-search sg sg--blue"
+  data-search
+  data-answer={fallback}
+  role="search"
+>
+  <div class="g-search__row">
+    <Icon name="search" class="g-search__icon" />
+    <label class="visually-hidden" for={uid}>Ask a question or search the docs</label>
+    <input
+      class="g-search__input"
+      id={uid}
+      type="search"
+      placeholder="Search or ask anything"
+      autocomplete="off"
+    />
+
+    <button
+      class="g-search__mini"
+      type="button"
+      data-search-mic
+      aria-label="Voice search (demo)"
+      aria-pressed="false"
+    >
+      <Icon name="mic" />
+    </button>
+
+    <button class="g-search__ai" type="button" data-search-ai aria-expanded="false">
+      <Icon name="sparkles" />
+      AI Mode
+    </button>
+  </div>
+
+  <div class="g-search__drawer">
+    <div class="g-search__drawer-inner">
+      <div class="g-search__suggest">
+        <span class="g-search__label">Try asking</span>
+        <div class="g-search__chips">
+          {prompts.map((prompt, index) => (
+            <button
+              class="g-chip"
+              type="button"
+              style={`--k: ${index}`}
+              data-search-prompt
+              data-question={prompt.question}
+              data-answer={prompt.answer}
+            >
+              {prompt.question}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="g-search__reply" data-search-reply aria-live="polite" aria-busy="false">
+        <div class="g-search__reply-top">
+          <span class="g-search__mode"><Icon name="sparkles" /> Demo reply · generated locally</span>
+          <span class="g-search__reply-actions">
+            <button class="g-search__back" type="button" data-search-stop hidden>Stop</button>
+            <button class="g-search__back" type="button" data-search-back>Ask another</button>
+          </span>
+        </div>
+        <div class="g-search__q" data-search-q></div>
+        <div class="g-search__a" data-search-a></div>
+      </div>
+
+      <div class="g-search__listening">
+        <span class="g-listening-orb"><Icon name="mic" /></span>
+        <span class="g-listening-text">
+          Listening is a demo
+          <small>No microphone access is requested</small>
+        </span>
+        <span class="g-wave-live" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((i) => <i style={`--i: ${i}`}></i>)}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

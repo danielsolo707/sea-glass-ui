@@ -1,0 +1,27 @@
+---
+import { Code } from 'astro:components'
+import Icon from './Icon.astro'
+
+interface Props {
+  code: string
+  lang?: string
+  title?: string
+  head?: boolean
+}
+
+const { code, lang = 'html', title, head = true } = Astro.props
+---
+
+<div class="code-block" data-code-block>
+  {head && (
+    <div class="code-block__head">
+      <span class="code-block__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block__title">{title ?? 'snippet'}</span>
+      <span class="code-block__lang">{lang}</span>
+      <button class="copy-btn copy-btn--inline" type="button" data-copy aria-label={`Copy ${title ?? 'code'}`}>
+        <Icon name="copy" />
+      </button>
+    </div>
+  )}
+  <Code code={code.trim()} lang={lang as any} theme="vesper" />
+</div>

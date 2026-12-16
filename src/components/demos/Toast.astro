@@ -1,0 +1,17 @@
+---
+import Icon from '../Icon.astro'
+---
+
+<div class="demo-stack" data-toast-demo>
+  <button class="sg sg--white sg--button sg--ripple g-btn g-btn--sm" type="button" data-toast-show>
+    <Icon name="copy" />
+    Copy palette
+  </button>
+
+  <div class="g-toast-stage">
+    <div class="g-toast sg sg--gray" role="status" aria-live="polite" aria-atomic="true" data-toast>
+      <span data-toast-msg>Palette copied</span>
+      <button class="g-toast__action" type="button" data-toast-action>Undo</button>
+    </div>
+  </div>
+</div>

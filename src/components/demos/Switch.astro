@@ -1,0 +1,29 @@
+---
+const items = [
+  { label: 'Pointer light', tone: '', checked: true },
+  { label: 'Caustic bleed', tone: 'g-switch--coral', checked: true },
+  { label: 'Subsurface haze', tone: 'g-switch--blue', checked: false },
+]
+---
+
+<div class="demo-stack">
+  <div class="demo-row" style="gap: 24px">
+    {items.map((item) => (
+      <div class="g-switch-row">
+        <button
+          class={`g-switch sg sg--gray sg--button ${item.tone}`}
+          type="button"
+          role="switch"
+          aria-checked={item.checked ? 'true' : 'false'}
+          aria-label={item.label}
+          data-switch
+        >
+          <span class="g-switch__thumb" aria-hidden="true"></span>
+        </button>
+        <span>{item.label}</span>
+      </div>
+    ))}
+  </div>
+
+  <span class="demo-label">Mint default · coral warm · blue utility · thumb stretches on press</span>
+</div>

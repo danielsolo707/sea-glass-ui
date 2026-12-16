@@ -1,0 +1,27 @@
+---
+import Icon from '../Icon.astro'
+
+const items = [
+  { icon: 'home', label: 'Home', selected: true, badge: false },
+  { icon: 'search', label: 'Search', selected: false, badge: false },
+  { icon: 'chat', label: 'Chat', selected: false, badge: true },
+  { icon: 'user', label: 'Profile', selected: false, badge: false },
+]
+---
+
+<div class="g-nav sg sg--magenta" data-nav role="group" aria-label="Demo navigation">
+  <span class="g-nav__puck" aria-hidden="true"></span>
+  {items.map((item) => (
+    <button
+      class={`g-nav__btn ${item.selected ? 'is-sel' : ''}`}
+      type="button"
+      data-nav-item
+      tabindex={item.selected ? 0 : -1}
+      aria-label={item.label}
+      aria-current={item.selected ? 'page' : undefined}
+    >
+      {item.badge && <span class="g-nav__dot" aria-hidden="true"></span>}
+      <Icon name={item.icon} />
+    </button>
+  ))}
+</div>

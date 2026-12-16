@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro'
+import { THEMES } from '../data/themes.mjs'
+
+interface Props {
+  label?: string
+  current?: string
+}
+
+const { label = 'Theme', current = 'sea' } = Astro.props
+const swatchOrder = ['mint', 'coral', 'amber', 'blue']
+---
+
+<div class="theme-grid" data-theme-grid role="group" aria-label={label}>
+  {THEMES.map((theme) => (
+    <button
+      class="theme-card"
+      type="button"
+      data-theme-choice={theme.id}
+      aria-pressed={theme.id === current ? 'true' : 'false'}
+      aria-label={`${theme.name}: ${theme.note}`}
+    >
+      <span class="theme-card__swatches" aria-hidden="true">
+        {swatchOrder.map((slot, index) => {
+          const [a, b] = theme.slots[slot]
+          return <span style={`--a: ${a}; --b: ${b}; --i: ${index}`}></span>
+        })}
+      </span>
+      <span class="theme-card__check" aria-hidden="true"><Icon name="check" /></span>
+      <span class="theme-card__name">{theme.name}</span>
+      <span class="theme-card__note">{theme.note}</span>
+    </button>
+  ))}
+</div>

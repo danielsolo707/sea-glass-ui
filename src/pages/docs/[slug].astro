@@ -1,0 +1,41 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro'
+import DocBlocks from '../../components/DocBlocks.astro'
+import { DOCS } from '../../data/docs'
+import { SITE } from '../../data/site'
+import { tocFromBlocks } from '../../lib/toc'
+import { url } from '../../lib/url'
+
+export function getStaticPaths() {
+  return DOCS.map((doc, index) => ({
+    params: { slug: doc.slug },
+    props: {
+      doc,
+      prev: index > 0 ? DOCS[index - 1] : null,
+      next: index < DOCS.length - 1 ? DOCS[index + 1] : null,
+    },
+  }))
+}
+
+const { doc, prev, next } = Astro.props
+const toc = tocFromBlocks(doc.blocks)
+---
+
+<DocLayout
+  title={doc.title}
+  description={doc.description}
+  current="docs"
+  docsSlug={doc.slug}
+  crumbs={[
+    { label: 'Handbook', href: '/docs/' },
+    { label: doc.navTitle },
+  ]}
+  toc={toc}
+  markdownHref={url(`/docs/${doc.slug}.md`)}
+  githubHref={`${SITE.repo}/blob/main/src/data/docs.ts`}
+  badge={doc.section}
+  prev={prev ? { label: prev.navTitle, href: `/docs/${prev.slug}/` } : null}
+  next={next ? { label: next.navTitle, href: `/docs/${next.slug}/` } : null}
+>
+  <DocBlocks blocks={doc.blocks} />
+</DocLayout>

@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+import { DOCS, DOC_GROUPS } from '../../data/docs'
+import { COMPONENTS } from '../../data/components'
+import { url } from '../../lib/url'
+
+const groupCopy: Record<string, string> = {
+  'Getting started': 'Install the material, learn the grammar, understand the rules.',
+  Foundations: 'The physics behind the look: light, frost, colour, spring motion and access.',
+}
+
+const groups = DOC_GROUPS.map((group) => ({
+  ...group,
+  pages: group.slugs.map((slug) => DOCS.find((doc) => doc.slug === slug)).filter(Boolean),
+}))
+---
+
+<Base
+  title="The handbook — Sea Glass UI"
+  description="Everything you need to build with Sea Glass: installation, the class grammar, themes, light, frost, spring motion, accessibility and AI files."
+  current="docs"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">The handbook</span>
+          <h1 class="display page-hero__title">Learn the material.</h1>
+          <p class="lead">
+            Sea Glass is intentionally small. These {DOCS.length} pages cover the whole
+            system — from a two-file install to the light model, the spring maths
+            and the accessibility contract.
+          </p>
+          <div class="hero-actions" style="margin-top:28px">
+            <a class="btn btn--ink" href={url('/docs/introduction/')}>
+              Start reading
+              <Icon name="arrow-right" />
+            </a>
+            <a class="btn btn--ghost" href={url('/docs/installation/')}>
+              <Icon name="download" /> Install first
+            </a>
+          </div>
+        </div>
+
+        <aside class="start-card" aria-label="Quick start" data-copy-scope>
+          <div class="start-card__head">
+            <span class="start-card__label">Quick start · 30 seconds</span>
+            <button class="copy-btn copy-btn--inline" type="button" data-copy aria-label="Copy quick start snippet">
+              <Icon name="copy" />
+            </button>
+          </div>
+          <pre><code>&lt;link rel="stylesheet"
+  href="/sea-glass.css"&gt;
+
+&lt;button class="sg sg--mint sg--button"&gt;
+  Save changes
+&lt;/button&gt;</code></pre>
+          <div class="start-card__foot">
+            <span>No build. No dependencies.</span>
+            <a href={url('/docs/installation/')}>Full install <Icon name="arrow-up-right" /></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      {groups.map((group) => (
+        <div class="doc-group" data-reveal>
+          <div class="doc-group__head">
+            <div>
+              <span class="eyebrow">{group.label}</span>
+              <p>{groupCopy[group.label]}</p>
+            </div>
+            <span class="doc-group__count">{String(group.pages.length).padStart(2, '0')} pages</span>
+          </div>
+
+          <div class="doc-cards">
+            {group.pages.map((page, index) => page && (
+              <a class="doc-card" href={url(`/docs/${page.slug}/`)}>
+                <span class="doc-card__num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="doc-card__body">
+                  <strong>{page.navTitle}</strong>
+                  <span>{page.description}</span>
+                </span>
+                <Icon name="arrow-up-right" class="doc-card__arrow" />
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="docs-after" data-reveal>
+        <div class="docs-after__copy">
+          <span class="eyebrow">The other half</span>
+          <h2>Fifteen recipes, documented the same way.</h2>
+          <p>
+            Every component page carries a live preview, source tabs, anatomy,
+            behaviour notes, an API table and an accessibility contract.
+          </p>
+          <a class="btn btn--ghost btn--sm" href={url('/components/')}>
+            Open the gallery <Icon name="arrow-right" />
+          </a>
+        </div>
+
+        <div class="docs-after__list">
+          {COMPONENTS.slice(0, 6).map((component) => (
+            <a href={url(`/components/${component.slug}/`)}>
+              <span>{component.name}</span>
+              <small>{component.category}</small>
+              <Icon name="chevron-right" />
+            </a>
+          ))}
+          <a class="docs-after__more" href={url('/components/')}>
+            <span>All {COMPONENTS.length} components</span>
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

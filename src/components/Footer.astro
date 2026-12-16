@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+import { SITE } from '../data/site'
+import { url } from '../lib/url'
+
+const product = [
+  ['Documentation', '/docs/'],
+  ['Components', '/components/'],
+  ['Theme Studio', '/themes/'],
+  ['Changelog', '/changelog/'],
+]
+
+const resources = [
+  ['sea-glass.css', '/sea-glass.css'],
+  ['sea-glass-components.css', '/sea-glass-components.css'],
+  ['registry.json', '/registry.json'],
+  ['llms.txt', '/llms.txt'],
+  ['SKILL.md', '/SKILL.md'],
+]
+
+const project = [
+  ['GitHub', SITE.repo],
+  ['Issues', `${SITE.repo}/issues`],
+  ['MIT License', `${SITE.repo}/blob/main/LICENSE`],
+  ['Astro 7', 'https://astro.build'],
+]
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={url('/')} aria-label="Sea Glass UI, home">
+          <Logo />
+          <span>Sea Glass</span>
+          <span class="brand__ui" aria-hidden="true">UI</span>
+        </a>
+        <p>
+          A tactile interface material made of light, frost and spring physics.
+          Pure CSS, twelve pigments, zero dependencies.
+        </p>
+        <span class="footer-status">v{SITE.version} · {SITE.license} · no runtime</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        {product.map(([label, href]) => <a href={url(href)}>{label}</a>)}
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        {resources.map(([label, href]) => (
+          <a href={url(href)} target={href.endsWith('.json') || href.endsWith('.txt') || href.endsWith('.md') || href.endsWith('.css') ? '_blank' : undefined}>
+            {label}
+          </a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        {project.map(([label, href]) => (
+          <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Daniel · Made slowly, with salt.</span>
+      <div class="footer-bottom__links">
+        <a href={url('/docs/accessibility/')}>Accessibility</a>
+        <a href={url('/llms.txt')}>llms.txt</a>
+        <a href={SITE.repo} target="_blank" rel="noreferrer">
+          GitHub <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-word" aria-hidden="true">Sea Glass</div>
+  </div>
+</footer>

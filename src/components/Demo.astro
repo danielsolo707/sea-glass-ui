@@ -1,0 +1,62 @@
+---
+import Buttons from './demos/Buttons.astro'
+import Toggle from './demos/Toggle.astro'
+import Switch from './demos/Switch.astro'
+import Segmented from './demos/Segmented.astro'
+import Slider from './demos/Slider.astro'
+import Chips from './demos/Chips.astro'
+import SearchAI from './demos/SearchAI.astro'
+import Tabs from './demos/Tabs.astro'
+import NavPill from './demos/NavPill.astro'
+import MediaPlayer from './demos/MediaPlayer.astro'
+import Toast from './demos/Toast.astro'
+import Fab from './demos/Fab.astro'
+import Card from './demos/Card.astro'
+import Dialog from './demos/Dialog.astro'
+import ThemeSwitcher from './demos/ThemeSwitcher.astro'
+import ThemeLab from './demos/ThemeLab.astro'
+import ThemeExport from './demos/ThemeExport.astro'
+import SpringLab from './demos/SpringLab.astro'
+import FrostLab from './demos/FrostLab.astro'
+import Contrast from './demos/Contrast.astro'
+import AnatomyLab from './demos/AnatomyLab.astro'
+
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+
+const map: Record<string, any> = {
+  buttons: Buttons,
+  toggle: Toggle,
+  switch: Switch,
+  segmented: Segmented,
+  slider: Slider,
+  chips: Chips,
+  'search-ai': SearchAI,
+  tabs: Tabs,
+  'nav-pill': NavPill,
+  'media-player': MediaPlayer,
+  toast: Toast,
+  fab: Fab,
+  card: Card,
+  dialog: Dialog,
+  'theme-switcher': ThemeSwitcher,
+  'theme-lab': ThemeLab,
+  'theme-export': ThemeExport,
+  'spring-lab': SpringLab,
+  'frost-lab': FrostLab,
+  contrast: Contrast,
+}
+
+const Demo = map[name]
+---
+
+{name === 'layers' ? (
+  <AnatomyLab compact />
+) : Demo ? (
+  <Demo />
+) : (
+  <p class="demo-label">Demo “{name}” is not registered.</p>
+)}

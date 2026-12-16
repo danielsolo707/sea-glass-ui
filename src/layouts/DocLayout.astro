@@ -1,0 +1,235 @@
+---
+import Base from './Base.astro'
+import Icon from '../components/Icon.astro'
+import { DOC_GROUPS, DOC_MAP } from '../data/docs'
+import { COMPONENT_GROUPS, COMPONENT_MAP } from '../data/components'
+import { url } from '../lib/url'
+import type { TocEntry } from '../lib/toc'
+
+interface Crumb {
+  label: string
+  href?: string
+}
+
+interface Pager {
+  label: string
+  href: string
+}
+
+interface Props {
+  title: string
+  description: string
+  current?: 'docs' | 'components' | 'themes' | 'changelog' | ''
+  docsSlug?: string
+  componentSlug?: string
+  crumbs: Crumb[]
+  toc?: TocEntry[]
+  markdownHref?: string
+  githubHref?: string
+  badge?: string
+  badgeTone?: 'new' | 'plain'
+  prev?: Pager | null
+  next?: Pager | null
+}
+
+const {
+  title,
+  description,
+  current = 'docs',
+  docsSlug = '',
+  componentSlug = '',
+  crumbs,
+  toc = [],
+  markdownHref,
+  githubHref,
+  badge,
+  badgeTone = 'plain',
+  prev = null,
+  next = null,
+} = Astro.props
+
+const docsByGroup = DOC_GROUPS.map((group) => ({
+  ...group,
+  pages: group.slugs.map((slug) => DOC_MAP[slug]).filter(Boolean),
+}))
+
+const componentsByGroup = COMPONENT_GROUPS.map((group) => ({
+  ...group,
+  pages: group.slugs.map((slug) => COMPONENT_MAP[slug]).filter(Boolean),
+}))
+
+const hasToolbar = Astro.slots.has('toolbar') || Boolean(markdownHref) || Boolean(githubHref)
+---
+
+<Base title={title} description={description} current={current}>
+  <div class="wrap wrap--wide">
+    <div class="docs-shell">
+      <button
+        class="sidebar-backdrop"
+        type="button"
+        data-sidebar-close
+        aria-label="Close section menu"
+        tabindex="-1"
+      ></button>
+
+      <aside class="docs-sidebar" id="docs-sidebar" data-sidebar aria-label="Documentation">
+        <button class="sidebar-search" type="button" data-search-open>
+          <Icon name="search" />
+          Search
+          <kbd data-search-kbd aria-hidden="true">/</kbd>
+        </button>
+
+        {docsByGroup.map((group) => (
+          <div class="sidebar-group">
+            <div class="sidebar-label">{group.label} <span>{String(group.pages.length).padStart(2, '0')}</span></div>
+            {group.pages.map((page) => (
+              <a
+                class="sidebar-link"
+                href={url(`/docs/${page.slug}/`)}
+                aria-current={docsSlug === page.slug ? 'page' : undefined}
+              >
+                <span class="sidebar-link__dot" aria-hidden="true"></span>
+                {page.navTitle}
+              </a>
+            ))}
+          </div>
+        ))}
+
+        {componentsByGroup.map((group) => (
+          <div class="sidebar-group">
+            <div class="sidebar-label">Components · {group.label} <span>{String(group.pages.length).padStart(2, '0')}</span></div>
+            {group.pages.map((page) => (
+              <a
+                class="sidebar-link"
+                href={url(`/components/${page.slug}/`)}
+                aria-current={componentSlug === page.slug ? 'page' : undefined}
+              >
+                <span class="sidebar-link__dot" aria-hidden="true"></span>
+                {page.name}
+              </a>
+            ))}
+          </div>
+        ))}
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Project</div>
+          <a class="sidebar-link" href={url('/themes/')} aria-current={current === 'themes' ? 'page' : undefined}>
+            <span class="sidebar-link__dot" aria-hidden="true"></span>
+            Theme Studio
+          </a>
+          <a class="sidebar-link" href={url('/changelog/')} aria-current={current === 'changelog' ? 'page' : undefined}>
+            <span class="sidebar-link__dot" aria-hidden="true"></span>
+            Changelog
+          </a>
+          <a class="sidebar-link" href={url('/llms.txt')}>
+            <span class="sidebar-link__dot" aria-hidden="true"></span>
+            llms.txt
+          </a>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <button
+          class="docs-action sidebar-toggle"
+          type="button"
+          data-sidebar-toggle
+          aria-expanded="false"
+          aria-controls="docs-sidebar"
+        >
+          <Icon name="list" /> Sections
+        </button>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          {crumbs.map((crumb, index) => (
+            <Fragment>
+              {index > 0 && <Icon name="chevron-right" />}
+              {crumb.href ? <a href={url(crumb.href)}>{crumb.label}</a> : <span>{crumb.label}</span>}
+            </Fragment>
+          ))}
+        </nav>
+
+        <header class="doc-header">
+          <div class="doc-header__meta">
+            {badge && <span class={`doc-badge ${badgeTone === 'new' ? 'doc-badge--new' : ''}`}>{badge}</span>}
+            {(prev || next) && (
+              <div class="doc-header__nav">
+                {prev && (
+                  <a class="docs-action docs-action--icon" href={url(prev.href)} aria-label={`Previous: ${prev.label}`} title={`Previous: ${prev.label}`}>
+                    <Icon name="arrow-left" />
+                  </a>
+                )}
+                {next && (
+                  <a class="docs-action docs-action--icon" href={url(next.href)} aria-label={`Next: ${next.label}`} title={`Next: ${next.label}`}>
+                    <Icon name="arrow-right" />
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+          <h1>{title}</h1>
+          <p class="doc-header__desc">{description}</p>
+
+          {hasToolbar && (
+            <div class="doc-toolbar">
+              <slot name="toolbar" />
+              {markdownHref && (
+                <button class="docs-action" type="button" data-copy-markdown={markdownHref}>
+                  <Icon name="copy" /> Copy page
+                </button>
+              )}
+              {markdownHref && (
+                <a class="docs-action" href={markdownHref}>
+                  <Icon name="book" /> Markdown
+                </a>
+              )}
+              {githubHref && (
+                <a class="docs-action" href={githubHref} target="_blank" rel="noreferrer">
+                  <Icon name="github" /> Source
+                </a>
+              )}
+              <button class="docs-action" type="button" data-copy-url>
+                <Icon name="link" /> Copy link
+              </button>
+            </div>
+          )}
+        </header>
+
+        <slot />
+
+        {(prev || next) && (
+          <nav class="doc-footer" aria-label="Pagination">
+            {prev && (
+              <a class="doc-pager doc-pager--prev" href={url(prev.href)}>
+                <span class="doc-pager__meta">Previous</span>
+                <strong class="doc-pager__label"><Icon name="arrow-left" /> {prev.label}</strong>
+              </a>
+            )}
+            {next && (
+              <a class="doc-pager doc-pager--next" href={url(next.href)}>
+                <span class="doc-pager__meta">Next</span>
+                <strong class="doc-pager__label">{next.label} <Icon name="arrow-right" /></strong>
+              </a>
+            )}
+          </nav>
+        )}
+      </div>
+
+      {toc.length > 0 && (
+        <aside class="docs-toc" aria-label="On this page" data-toc>
+          <div class="docs-toc__label">On this page</div>
+          <div class="docs-toc__list">
+            <span class="docs-toc__marker" data-toc-marker aria-hidden="true"></span>
+            {toc.map((entry) => (
+              <a class={entry.depth === 3 ? 'toc-h3' : ''} href={`#${entry.id}`} data-toc-link={entry.id}>
+                {entry.text}
+              </a>
+            ))}
+          </div>
+          <a class="docs-toc__top" href="#main">
+            <Icon name="arrow-up" /> Back to top
+          </a>
+        </aside>
+      )}
+    </div>
+  </div>
+</Base>

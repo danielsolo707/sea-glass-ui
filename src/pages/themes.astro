@@ -1,0 +1,327 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { THEMES, SLOTS } from '../data/themes.mjs'
+import { url } from '../lib/url'
+
+const labels: Record<string, string> = {
+  blue: 'Blue',
+  green: 'Green',
+  greenSoft: 'Green soft',
+  mint: 'Mint',
+  mintTrack: 'Mint track',
+  magenta: 'Magenta',
+  card: 'Card',
+  coral: 'Coral',
+  teal: 'Teal',
+  amber: 'Amber',
+  gray: 'Gray',
+  white: 'White',
+}
+
+const usage: Record<string, string> = {
+  blue: 'Secondary actions, focus, calm surfaces',
+  green: 'Success, availability, quiet confirmation',
+  greenSoft: 'Soft success tints and unselected segments',
+  mint: 'Signature pigment and primary action',
+  mintTrack: 'Slider tracks and recessed rails',
+  magenta: 'Navigation pills and playful accents',
+  card: 'Cards, media and content surfaces',
+  coral: 'Create, destructive and warm attention',
+  teal: 'Info, listening and cool accents',
+  amber: 'Capture, media art and highlights',
+  gray: 'Neutral controls, toasts and chrome',
+  white: 'Quiet buttons, pucks, glass on glass',
+}
+
+const swatchPairs: Record<string, [string, string]> = {
+  sea: [THEMES[0].slots.mint[1], THEMES[0].slots.coral[1]],
+  dune: [THEMES[1].slots.mint[1], THEMES[1].slots.amber[1]],
+  mineral: [THEMES[2].slots.blue[1], THEMES[2].slots.gray[1]],
+}
+
+const base = THEMES[0]
+const studioData = JSON.stringify({ themes: THEMES, slots: SLOTS, labels, usage })
+---
+
+<Base
+  title="Theme Studio — Sea Glass UI"
+  description="Edit all 12 Sea Glass pigment slots, preview any selected pigment live across components, auto-fix WCAG AA contrast and copy CSS, Tailwind v4 or JSON tokens."
+  current="themes"
+>
+  <section class="studio-head">
+    <div class="wrap studio-head__row">
+      <div class="studio-head__copy">
+        <span class="eyebrow">Theme studio</span>
+        <h1 class="display studio-head__title">Mix your own <em>sea</em>.</h1>
+        <p class="lead">
+          Pick any pigment slot to spotlight it live across the preview stage.
+          Tune gradient stops and ink with instant WCAG AA checks, then copy
+          ready-to-paste tokens.
+        </p>
+      </div>
+      <div class="studio-head__meta">
+        <span class="studio-health" data-studio-health>
+          <span class="studio-health__dot" aria-hidden="true"></span>
+          <strong data-studio-health-text>12/12 WCAG AA</strong>
+        </span>
+        <a class="btn btn--ghost btn--sm" href={url('/docs/themes/#export-tokens')}>
+          Token reference <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top: 8px">
+    <div class="wrap">
+      <div class="studio" data-studio>
+        <div class="studio__preview">
+          <div class="studio__scene" data-studio-preview data-studio-focus="slot">
+            <div class="studio__scene-top">
+              <span class="studio__focus-pill">
+                <i class="studio__focus-orb" aria-hidden="true"></i>
+                <strong data-studio-focus-name>Mint</strong>
+                <code data-studio-focus-code>--sg-mint</code>
+              </span>
+
+              <div class="studio__mode-switch" role="group" aria-label="Preview mode">
+                <button type="button" data-studio-view="slot" aria-pressed="true">Focus slot</button>
+                <button type="button" data-studio-view="all" aria-pressed="false">Full palette</button>
+              </div>
+            </div>
+
+            <div class="studio__scene-inner">
+              <article class="g-card mini-card sg sg--card studio-focus-el" style="max-width: 326px; width: 100%">
+                <div class="g-card__top">
+                  <div class="g-card__icon" aria-hidden="true"><Icon name="book" /></div>
+                  <div>
+                    <h2 class="g-card__title">Tide pool study</h2>
+                    <p class="g-card__sub" data-studio-card-sub>Mint · Primary pigment</p>
+                  </div>
+                  <span class="g-card__more" aria-hidden="true"><Icon name="more-horizontal" /></span>
+                </div>
+                <p class="g-card__body" data-studio-card-body>
+                  Signature pigment and primary action — edit the stops or ink on the right to see this glass shift live.
+                </p>
+                <div class="g-card__tags">
+                  <span class="g-card__tag">Tumbled</span>
+                  <span class="g-card__tag">WCAG AA</span>
+                </div>
+              </article>
+
+              <div class="demo-row">
+                <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm studio-focus-el" type="button">Primary</button>
+                <button class="sg sg--coral sg--button sg--ripple g-btn g-btn--sm" type="button">Accent</button>
+                <button class="sg sg--white sg--button sg--ripple g-btn g-btn--sm" type="button">Quiet</button>
+                <button class="g-switch sg sg--gray sg--button" type="button" role="switch" aria-checked="true" aria-label="Sample switch" data-switch>
+                  <span class="g-switch__thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="g-slider mini-slider" data-slider role="slider" tabindex="0" aria-label="Studio slider preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66" style="--v: 66">
+                <div class="sg sg--mint-track g-slider__track" aria-hidden="true"></div>
+                <div class="sg sg--mint g-slider__fill studio-focus-el" aria-hidden="true"><Icon name="sun" /></div>
+                <div class="g-slider__handle" aria-hidden="true"></div>
+              </div>
+
+              <div class="g-nav mini-nav sg sg--magenta studio-focus-el" data-nav role="group" aria-label="Studio navigation">
+                <span class="g-nav__puck" aria-hidden="true"></span>
+                {[
+                  ['home', 'Home'],
+                  ['search', 'Search'],
+                  ['chat', 'Chat'],
+                  ['user', 'Profile'],
+                ].map(([icon, label], index) => (
+                  <button class={`g-nav__btn ${index === 0 ? 'is-sel' : ''}`} type="button" data-nav-item tabindex={index === 0 ? 0 : -1} aria-label={label} aria-current={index === 0 ? 'page' : undefined}>
+                    <Icon name={icon} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="preview__bar studio__bar">
+            <div class="studio-bases" role="group" aria-label="Start from a curated room">
+              {THEMES.map((theme) => {
+                const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+                return (
+                  <button
+                    class="studio-base"
+                    type="button"
+                    data-studio-base={theme.id}
+                    aria-pressed={theme.id === 'sea' ? 'true' : 'false'}
+                    style={`--a: ${a}; --b: ${b}`}
+                  >
+                    <i aria-hidden="true"></i>
+                    {theme.name.replace(' glass', '')}
+                  </button>
+                )
+              })}
+            </div>
+            <span class="preview__spacer"></span>
+            <div class="studio__tools">
+              <button class="preview__tool" type="button" data-studio-dusk aria-pressed="false" title="Toggle Dusk in preview">
+                <Icon name="moon" /> Dusk
+              </button>
+              <button class="preview__tool" type="button" data-torch-toggle aria-pressed="false" title="Toggle aimable flashlight">
+                <Icon name="flashlight" /> Torch
+              </button>
+              <button class="preview__tool" type="button" data-studio-apply aria-pressed="false" title="Preview your edits on the whole site">
+                <Icon name="eye" /> Try on page
+              </button>
+              <button class="preview__tool" type="button" data-studio-reset title="Reset edits to base room">
+                <Icon name="refresh" /> Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio__right">
+          <div class="studio__tokens">
+            <div class="studio__panel-head">
+              <h3>Pigments</h3>
+              <code class="studio__slot-code" data-slot-token>--sg-mint</code>
+            </div>
+            <div class="slot-grid" role="group" aria-label="Pigment slot">
+              {SLOTS.map((slot) => {
+                const [a, b] = base.slots[slot]
+                return (
+                  <button
+                    class="slot-btn"
+                    type="button"
+                    data-slot={slot}
+                    aria-pressed={slot === 'mint' ? 'true' : 'false'}
+                    title={`${labels[slot]} — ${usage[slot]}`}
+                  >
+                    <span class="slot-btn__swatch" style={`--a: ${a}; --b: ${b}`} aria-hidden="true">
+                      <span class="slot-btn__dot" data-slot-dot={slot}></span>
+                    </span>
+                    <small>{labels[slot]}</small>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div class="slot-editor" data-slot-editor>
+              <label class="color-field">
+                <span>Gradient start</span>
+                <span class="color-field__row">
+                  <input type="color" value={base.slots.mint[0]} data-slot-color="a" aria-label="Gradient start color" />
+                  <input class="hex-input" type="text" value={base.slots.mint[0]} data-slot-hex="a" aria-label="Gradient start hex" maxlength="7" spellcheck="false" />
+                </span>
+              </label>
+              <label class="color-field">
+                <span>Gradient end</span>
+                <span class="color-field__row">
+                  <input type="color" value={base.slots.mint[1]} data-slot-color="b" aria-label="Gradient end color" />
+                  <input class="hex-input" type="text" value={base.slots.mint[1]} data-slot-hex="b" aria-label="Gradient end hex" maxlength="7" spellcheck="false" />
+                </span>
+              </label>
+              <label class="color-field">
+                <span>Ink</span>
+                <span class="color-field__row">
+                  <input type="color" value={base.slots.mint[2]} data-slot-color="i" aria-label="Ink color" />
+                  <input class="hex-input" type="text" value={base.slots.mint[2]} data-slot-hex="i" aria-label="Ink hex" maxlength="7" spellcheck="false" />
+                </span>
+              </label>
+              <label class="color-field">
+                <span>Theme slug</span>
+                <input class="hex-input hex-input--name" type="text" value="my-sea" data-studio-name aria-label="Export theme name" maxlength="32" spellcheck="false" />
+              </label>
+            </div>
+
+            <div class="contrast-readout">
+              <div class="contrast-readout__info">
+                <span class="contrast-readout__label">Contrast (start / end)</span>
+                <span class="contrast-readout__values">
+                  <strong data-contrast-a>—</strong>
+                  <span aria-hidden="true">·</span>
+                  <strong data-contrast-b>—</strong>
+                  <span class="badge-aa" data-contrast-badge>AA</span>
+                </span>
+              </div>
+              <button class="studio-autofix" type="button" data-studio-autofix title="Adjust ink until both stops pass WCAG AA">
+                <Icon name="sparkles" /> Auto-fix
+              </button>
+            </div>
+
+            <div class="studio-export-compact">
+              <div class="studio-formats studio-formats--compact" role="tablist" aria-label="Export format">
+                <button class="studio-format" type="button" role="tab" aria-selected="true" data-studio-format="css">CSS</button>
+                <button class="studio-format" type="button" role="tab" aria-selected="false" data-studio-format="tailwind">Tailwind v4</button>
+                <button class="studio-format" type="button" role="tab" aria-selected="false" data-studio-format="json">JSON</button>
+              </div>
+              <div class="studio-export-compact__actions">
+                <button class="btn btn--ink btn--sm" type="button" data-studio-copy>
+                  <Icon name="copy" /> Copy tokens
+                </button>
+                <button class="btn btn--ghost btn--sm" type="button" data-studio-download>
+                  <Icon name="download" /> Download
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-foot">
+        <div class="studio-matrix">
+          <div class="studio-matrix__head">
+            <div>
+              <span class="eyebrow">Live contrast contract</span>
+              <h2>All 12 slots, measured in real time.</h2>
+            </div>
+            <p>Click any row to spotlight and edit that pigment slot above. Every stop is checked against its paired ink.</p>
+          </div>
+
+          <div class="table-scroll">
+            <table class="api-table token-table studio-matrix__table">
+              <thead>
+                <tr>
+                  <th scope="col">Slot</th>
+                  <th scope="col">Start</th>
+                  <th scope="col">End</th>
+                  <th scope="col">Ink</th>
+                  <th scope="col">Contrast</th>
+                  <th scope="col">Role</th>
+                </tr>
+              </thead>
+              <tbody data-studio-matrix>
+                {SLOTS.map((slot) => {
+                  const [a, b, i] = base.slots[slot]
+                  return (
+                    <tr data-matrix-row={slot} class={slot === 'mint' ? 'is-selected' : ''} tabindex="0">
+                      <td>
+                        <code>--sg-{slot}</code>
+                        <br />
+                        <span class="token-label">{labels[slot]}</span>
+                      </td>
+                      <td>
+                        <span class="token-swatch" data-cell-swatch="a" style={`background:${a}`}></span>
+                        <code data-cell-hex="a">{a}</code>
+                      </td>
+                      <td>
+                        <span class="token-swatch" data-cell-swatch="b" style={`background:${b}`}></span>
+                        <code data-cell-hex="b">{b}</code>
+                      </td>
+                      <td>
+                        <span class="token-swatch token-swatch--ink" data-cell-swatch="i" style={`background:${i}`}></span>
+                        <code data-cell-hex="i">{i}</code>
+                      </td>
+                      <td>
+                        <span class="contrast-cell is-pass" data-cell-contrast>—</span>
+                      </td>
+                      <td>{usage[slot]}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-studio-data set:html={studioData}></script>
+</Base>

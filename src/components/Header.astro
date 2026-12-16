@@ -1,0 +1,165 @@
+---
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+import { SITE } from '../data/site'
+import { url } from '../lib/url'
+
+interface Props {
+  current?: 'docs' | 'components' | 'themes' | 'changelog' | ''
+}
+
+const { current = '' } = Astro.props
+
+const nav = [
+  { id: 'docs', label: 'Docs', href: '/docs/' },
+  { id: 'components', label: 'Components', href: '/components/' },
+  { id: 'themes', label: 'Studio', href: '/themes/' },
+  { id: 'changelog', label: 'Changelog', href: '/changelog/' },
+]
+
+const mobileGroups = [
+  {
+    label: 'Documentation',
+    links: [
+      ['Introduction', '/docs/introduction/'],
+      ['Installation', '/docs/installation/'],
+      ['Usage & grammar', '/docs/usage/'],
+      ['Light & frost', '/docs/light/'],
+      ['Themes & pigments', '/docs/themes/'],
+      ['Motion & springs', '/docs/motion/'],
+      ['Accessibility', '/docs/accessibility/'],
+      ['For AI & agents', '/docs/ai/'],
+    ],
+  },
+  {
+    label: 'Components',
+    links: [
+      ['Button', '/components/button/'],
+      ['Toggle', '/components/toggle/'],
+      ['Switch', '/components/switch/'],
+      ['Segmented control', '/components/segmented/'],
+      ['Slider', '/components/slider/'],
+      ['Chips', '/components/chips/'],
+      ['Search & AI', '/components/search-ai/'],
+      ['Tabs', '/components/tabs/'],
+      ['Nav pill', '/components/nav-pill/'],
+      ['Media player', '/components/media-player/'],
+      ['Toast', '/components/toast/'],
+      ['FAB speed-dial', '/components/fab/'],
+      ['Card', '/components/card/'],
+      ['Dialog', '/components/dialog/'],
+      ['Theme switcher', '/components/theme-switcher/'],
+    ],
+  },
+  {
+    label: 'Project',
+    links: [
+      ['Theme Studio', '/themes/'],
+      ['Changelog', '/changelog/'],
+      ['sea-glass.css', '/sea-glass.css'],
+      ['GitHub', SITE.repo],
+    ],
+  },
+]
+---
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href={url('/')} aria-label="Sea Glass UI, home">
+      <Logo />
+      <span>Sea Glass</span>
+      <span class="brand__ui" aria-hidden="true">UI</span>
+    </a>
+
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <span class="main-nav__hl" data-nav-hl aria-hidden="true"></span>
+      {nav.map((item) => (
+        <a
+          class="nav-link"
+          href={url(item.href)}
+          aria-current={current === item.id ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="Search documentation">
+        <Icon name="search" />
+        <span class="search-trigger__label">Search</span>
+        <kbd data-search-kbd aria-hidden="true">/</kbd>
+      </button>
+
+      <button
+        class="icon-btn icon-btn--palette"
+        type="button"
+        data-theme-cycle
+        aria-label="Change palette (G)"
+        title="Change palette (G)"
+      >
+        <Icon name="palette" />
+        <span class="palette-dot" aria-hidden="true"></span>
+      </button>
+
+      <button
+        class="icon-btn"
+        type="button"
+        data-dusk-toggle
+        aria-pressed="false"
+        aria-label="Dusk mode"
+        title="Dusk mode"
+      >
+        <span class="icon-swap mode-moon"><Icon name="moon" /></span>
+        <span class="icon-swap mode-sun"><Icon name="sun" /></span>
+      </button>
+
+      <span class="header-sep" aria-hidden="true"></span>
+
+      <a
+        class="github-btn"
+        href={SITE.repo}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Sea Glass UI on GitHub"
+      >
+        <Icon name="github" />
+        <span class="github-btn__label">GitHub</span>
+      </a>
+
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+  <div class="wrap">
+    {mobileGroups.map((group) => (
+      <div class="mobile-nav__group">
+        <div class="mobile-nav__label">{group.label}</div>
+        {group.links.map(([label, href]) => (
+          <a href={href.startsWith('http') ? href : url(href)} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>
+            {label}
+            <Icon name="arrow-up-right" />
+          </a>
+        ))}
+      </div>
+    ))}
+
+    <div class="mobile-nav__tools">
+      <a class="btn btn--ink btn--sm" href={url('/docs/installation/')}>Install Sea Glass</a>
+      <a class="btn btn--ghost btn--sm" href={url('/themes/')}>
+        <Icon name="palette" /> Open studio
+      </a>
+    </div>
+  </div>
+</div>

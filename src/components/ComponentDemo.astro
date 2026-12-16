@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro'
+import CodeTabs from './CodeTabs.astro'
+import Buttons from './demos/Buttons.astro'
+import Toggle from './demos/Toggle.astro'
+import Switch from './demos/Switch.astro'
+import Segmented from './demos/Segmented.astro'
+import Slider from './demos/Slider.astro'
+import Chips from './demos/Chips.astro'
+import SearchAI from './demos/SearchAI.astro'
+import Tabs from './demos/Tabs.astro'
+import NavPill from './demos/NavPill.astro'
+import MediaPlayer from './demos/MediaPlayer.astro'
+import Toast from './demos/Toast.astro'
+import Fab from './demos/Fab.astro'
+import Card from './demos/Card.astro'
+import Dialog from './demos/Dialog.astro'
+import ThemeSwitcher from './demos/ThemeSwitcher.astro'
+import type { Snippet } from '../data/components'
+import { THEMES } from '../data/themes.mjs'
+import { url } from '../lib/url'
+
+interface Props {
+  slug: string
+  snippets?: Snippet[]
+}
+
+const { slug, snippets = [] } = Astro.props
+
+const demos: Record<string, any> = {
+  button: Buttons,
+  toggle: Toggle,
+  switch: Switch,
+  segmented: Segmented,
+  slider: Slider,
+  chips: Chips,
+  'search-ai': SearchAI,
+  tabs: Tabs,
+  'nav-pill': NavPill,
+  'media-player': MediaPlayer,
+  toast: Toast,
+  fab: Fab,
+  card: Card,
+  dialog: Dialog,
+  'theme-switcher': ThemeSwitcher,
+}
+
+const stages: Record<string, string> = {
+  'search-ai': 'preview__stage--search',
+  fab: 'preview__stage--fab',
+  toast: 'preview__stage--toast',
+  card: 'preview__stage--card',
+}
+
+const Demo = demos[slug]
+const stageClass = stages[slug] ?? ''
+const viewId = `preview-${slug}`
+---
+
+<div class="preview">
+  <div class="preview__head">
+    <div class="preview__tabs" role="tablist" aria-label="Component view">
+      <button
+        class="preview__tab"
+        type="button"
+        role="tab"
+        id={`${viewId}-tab-preview`}
+        aria-controls={`${viewId}-panel-preview`}
+        aria-selected="true"
+        tabindex="0"
+        data-preview-view
+      >
+        Preview
+      </button>
+      {snippets.length > 0 && (
+        <button
+          class="preview__tab"
+          type="button"
+          role="tab"
+          id={`${viewId}-tab-code`}
+          aria-controls={`${viewId}-panel-code`}
+          aria-selected="false"
+          tabindex="-1"
+          data-preview-view
+        >
+          Code
+        </button>
+      )}
+    </div>
+
+    <span class="preview__file">{slug}.html</span>
+
+    <button
+      class="preview__tool"
+      type="button"
+      data-preview-mode
+      aria-pressed="false"
+      aria-label="Switch preview to Dusk"
+      title="Toggle local Dusk preview"
+    >
+      <Icon name="moon" />
+      <span>Dusk</span>
+    </button>
+  </div>
+
+  <div
+    id={`${viewId}-panel-preview`}
+    role="tabpanel"
+    aria-labelledby={`${viewId}-tab-preview`}
+    data-preview-panel
+  >
+    <div class={`preview__stage ${stageClass}`}>
+      {Demo ? <Demo /> : null}
+    </div>
+  </div>
+
+  {snippets.length > 0 && (
+    <div
+      class="preview__code"
+      id={`${viewId}-panel-code`}
+      role="tabpanel"
+      aria-labelledby={`${viewId}-tab-code`}
+      hidden
+      data-preview-panel
+    >
+      <CodeTabs snippets={snippets} id={`inline-${slug}`} />
+    </div>
+  )}
+
+  <div class="preview__bar">
+    <span class="preview__label">Palette</span>
+    <div class="swatch-row" role="group" aria-label="Preview theme">
+      {THEMES.map((theme) => {
+        const swatchPairs: Record<string, [string, string]> = {
+          sea: [theme.slots.mint[1], theme.slots.coral[1]],
+          dune: [theme.slots.mint[1], theme.slots.amber[1]],
+          mineral: [theme.slots.blue[1], theme.slots.gray[1]],
+        }
+        const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+        return (
+          <button
+            class="swatch-dot"
+            type="button"
+            data-preview-theme={theme.id}
+            aria-pressed={theme.id === 'sea' ? 'true' : 'false'}
+            aria-label={`${theme.name}: ${theme.note}`}
+            title={theme.name}
+            style={`--a: ${a}; --b: ${b}`}
+          />
+        )
+      })}
+    </div>
+    <span class="preview__spacer"></span>
+    <a class="preview__tool" href={url('/themes/')}>
+      <Icon name="palette" /> Open in studio
+    </a>
+  </div>
+</div>

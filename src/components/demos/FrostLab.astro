@@ -1,0 +1,25 @@
+---
+import Icon from '../Icon.astro'
+
+const uid = `sg-frost-${Math.random().toString(36).slice(2, 7)}`
+---
+
+<div class="frost-lab" data-frost-lab>
+  <div class="frost-preview sg sg--mint" data-frost-preview style="--sg-grain-opacity: 0.54">
+    <span class="frost-preview__label">
+      <Icon name="waves" />
+      Tumbled
+    </span>
+  </div>
+
+  <div class="frost-control">
+    <label for={uid}>Grain</label>
+    <input id={uid} type="range" min="0" max="100" value="54" data-frost-range />
+    <output data-frost-out>0.54</output>
+  </div>
+
+  <p class="sound-lab__note">
+    The three turbulence fields share one opacity. At zero the pigment becomes a
+    flat gradient; above 0.7 the tooth starts to read as noise.
+  </p>
+</div>

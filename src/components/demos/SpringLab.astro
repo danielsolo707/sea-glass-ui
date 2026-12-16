@@ -1,0 +1,32 @@
+---
+import Icon from '../Icon.astro'
+
+const springs = [
+  { name: 'Snap', token: 'snap', time: '360ms', ease: '--sg-spring-snap', a: 'var(--sg-mint-a)', b: 'var(--sg-mint-b)' },
+  { name: 'Pop', token: 'pop', time: '580ms', ease: '--sg-spring-pop', a: 'var(--sg-coral-a)', b: 'var(--sg-coral-b)' },
+  { name: 'Soft', token: 'soft', time: '480ms', ease: '--sg-spring-soft', a: 'var(--sg-blue-a)', b: 'var(--sg-blue-b)' },
+  { name: 'Wobble', token: 'wob', time: '640ms', ease: '--sg-spring-wob', a: 'var(--sg-amber-a)', b: 'var(--sg-amber-b)' },
+]
+---
+
+<div class="spring-lab" data-spring-lab>
+  <div class="spring-lab__head">
+    <span class="demo-label">Damped spring step responses</span>
+    <button class="preview__tool" type="button" data-spring-run-all>
+      <Icon name="play" /> Run all
+    </button>
+  </div>
+
+  {springs.map((spring) => (
+    <div class="spring-row" data-spring-row style={`--ease: var(${spring.ease}); --ball-a: ${spring.a}; --ball-b: ${spring.b}`}>
+      <span class="spring-row__label">{spring.name}</span>
+      <div class="spring-track" aria-hidden="true">
+        <span class="spring-ball"></span>
+      </div>
+      <span class="spring-row__time">{spring.time}</span>
+      <button class="spring-row__run" type="button" data-spring-run aria-label={`Run the ${spring.name} spring`}>
+        <Icon name="play" />
+      </button>
+    </div>
+  ))}
+</div>

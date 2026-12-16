@@ -1,0 +1,33 @@
+---
+import { ICONS, FILLED } from './icons'
+
+interface Props {
+  name: string
+  size?: number
+  class?: string
+  strokeWidth?: number
+  label?: string
+}
+
+const { name, size = 20, class: className = '', strokeWidth = 1.7, label } = Astro.props
+const body = ICONS[name] ?? ICONS.circle
+const filled = FILLED.has(name)
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={filled ? 'currentColor' : 'none'}
+  stroke={filled ? 'none' : 'currentColor'}
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <Fragment set:html={body} />
+</svg>

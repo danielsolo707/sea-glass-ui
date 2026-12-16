@@ -1,0 +1,64 @@
+---
+import Icon from '../Icon.astro'
+
+const uid = `sg-tabs-${Math.random().toString(36).slice(2, 7)}`
+
+const tabs = [
+  {
+    id: 'light',
+    icon: 'sun',
+    label: 'Light',
+    title: 'One light source',
+    body: 'Every glass piece calculates its catchlight and shadows from a shared pointer vector eased at 0.14 per frame.',
+  },
+  {
+    id: 'frost',
+    icon: 'sparkles',
+    label: 'Frost',
+    title: 'Three grain fields',
+    body: 'Crystalline white sparkle, tumbled dark tooth and low-frequency cloud mottling — all inline SVG turbulence.',
+  },
+  {
+    id: 'motion',
+    icon: 'waves',
+    label: 'Springs',
+    title: 'Real damped springs',
+    body: 'Four mass-spring step responses sampled into CSS linear() curves, collapsing cleanly under reduced motion.',
+  },
+]
+---
+
+<div class="g-tabs" data-tabs>
+  <div class="g-tabs__list sg sg--mint" role="tablist" aria-label="Material pillars">
+    <span class="g-tabs__lens" aria-hidden="true"></span>
+    {tabs.map((tab, index) => (
+      <button
+        class="g-tabs__tab"
+        type="button"
+        role="tab"
+        id={`${uid}-tab-${tab.id}`}
+        aria-controls={`${uid}-panel-${tab.id}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        data-tab-item
+      >
+        <Icon name={tab.icon} />
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((tab, index) => (
+    <div
+      class="g-tabs__panel sg sg--white"
+      role="tabpanel"
+      id={`${uid}-panel-${tab.id}`}
+      aria-labelledby={`${uid}-tab-${tab.id}`}
+      hidden={index !== 0}
+      data-tab-panel
+    >
+      <strong>{tab.title}</strong>
+      <p>{tab.body}</p>
+    </div>
+  ))}
+</div>

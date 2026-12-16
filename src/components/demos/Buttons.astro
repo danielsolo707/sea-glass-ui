@@ -1,0 +1,40 @@
+---
+import Icon from '../Icon.astro'
+---
+
+<div class="demo-stack">
+  <div class="demo-row">
+    <button class="sg sg--mint sg--button sg--ripple g-btn" type="button">
+      <Icon name="check" />
+      Save changes
+    </button>
+
+    <button class="sg sg--coral sg--button sg--ripple g-btn g-btn--pill" type="button">
+      <Icon name="plus" />
+      New chat
+    </button>
+
+    <button
+      class="sg sg--blue sg--button sg--ripple g-btn g-btn--icon"
+      type="button"
+      aria-label="Open the command menu"
+    >
+      <Icon name="command" />
+    </button>
+  </div>
+
+  <div class="demo-row">
+    <button class="sg sg--white sg--button sg--ripple g-btn g-btn--sm" type="button">
+      <Icon name="sparkles" />
+      Generate
+    </button>
+    <button class="sg sg--gray sg--button sg--ripple g-btn g-btn--sm" type="button">
+      Cancel
+    </button>
+    <button class="sg sg--white g-btn g-btn--sm" type="button" disabled>
+      Disabled
+    </button>
+  </div>
+
+  <span class="demo-label">Mint primary · coral create · blue utility · white quiet</span>
+</div>

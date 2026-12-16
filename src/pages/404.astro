@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { url } from '../lib/url'
+---
+
+<Base
+  title="Page not found — Sea Glass UI"
+  description="This page drifted out with the tide. Head back to the material, the handbook or the component gallery."
+  noindex
+>
+  <section class="notfound">
+    <div class="wrap">
+      <span class="sg sg--coral notfound__orb" aria-hidden="true">404</span>
+      <h1>Drifted out.</h1>
+      <p>
+        The page you are looking for is not on this shore. It may have moved, or the
+        link may have been tumbled a little too far.
+      </p>
+      <div class="notfound__actions">
+        <a class="btn btn--ink" href={url('/')}>
+          <Icon name="waves" /> Back to the material
+        </a>
+        <a class="btn btn--ghost" href={url('/docs/')}>
+          Open the handbook <Icon name="arrow-right" />
+        </a>
+        <button class="btn btn--ghost" type="button" data-search-open>
+          <Icon name="search" /> Search
+        </button>
+      </div>
+    </div>
+  </section>
+</Base>

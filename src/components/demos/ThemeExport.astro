@@ -1,0 +1,54 @@
+---
+import Icon from '../Icon.astro'
+import { THEMES, SLOTS } from '../../data/themes.mjs'
+
+const payload = JSON.stringify({ themes: THEMES, slots: SLOTS })
+const swatchPairs: Record<string, [string, string]> = {
+  sea: [THEMES[0].slots.mint[1], THEMES[0].slots.coral[1]],
+  dune: [THEMES[1].slots.mint[1], THEMES[1].slots.amber[1]],
+  mineral: [THEMES[2].slots.blue[1], THEMES[2].slots.gray[1]],
+}
+---
+
+<div class="token-export" data-token-export>
+  <div class="token-export__bar">
+    <div class="token-export__themes" role="group" aria-label="Theme">
+      {THEMES.map((theme, index) => {
+        const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+        return (
+          <button
+            class="token-export__theme"
+            type="button"
+            data-te-theme={theme.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            style={`--a: ${a}; --b: ${b}`}
+          >
+            <i aria-hidden="true"></i>
+            {theme.name.replace(' glass', '')}
+          </button>
+        )
+      })}
+    </div>
+
+    <div class="token-export__formats" role="tablist" aria-label="Export format">
+      <button type="button" role="tab" aria-selected="true" data-te-format="css">CSS</button>
+      <button type="button" role="tab" aria-selected="false" data-te-format="tailwind">Tailwind v4</button>
+      <button type="button" role="tab" aria-selected="false" data-te-format="json">JSON</button>
+    </div>
+
+    <div class="token-export__actions">
+      <button class="token-export__btn token-export__btn--primary" type="button" data-te-copy>
+        <Icon name="copy" /> Copy
+      </button>
+      <button class="token-export__btn" type="button" data-te-download>
+        <Icon name="download" /> Download
+      </button>
+    </div>
+  </div>
+
+  <div class="token-export__code" tabindex="0">
+    <pre><code data-te-output></code></pre>
+  </div>
+
+  <script type="application/json" data-te-data set:html={payload}></script>
+</div>

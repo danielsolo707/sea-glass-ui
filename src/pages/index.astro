@@ -1,0 +1,519 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import AnatomyLab from '../components/demos/AnatomyLab.astro'
+import ThemeGrid from '../components/ThemeGrid.astro'
+import { HERO_WAVE, SITE } from '../data/site'
+import { COMPONENTS } from '../data/components'
+import { THEMES } from '../data/themes.mjs'
+import { url } from '../lib/url'
+
+const wave = HERO_WAVE
+const aiFiles = [
+  ['llms.txt', 'Compact index for agents'],
+  ['llms-full.txt', 'Every page in one file'],
+  ['SKILL.md', 'Implementation spec'],
+  ['registry.json', 'Machine-readable tokens'],
+]
+
+const bento = [
+  {
+    slug: 'tabs',
+    span: 'tile--wide',
+    title: 'Tabs',
+    note: 'Gliding glass lens',
+    tag: 'Navigation',
+    tint: 'var(--sg-mint-a)',
+  },
+  {
+    slug: 'media-player',
+    span: 'tile--mid',
+    title: 'Media player',
+    note: 'Live waveform & pad',
+    tag: 'Content',
+    tint: 'var(--sg-amber-a)',
+  },
+  {
+    slug: 'switch',
+    span: 'tile--narrow',
+    title: 'Switch',
+    note: 'Elastic frosted thumb',
+    tag: 'Action',
+    tint: 'var(--sg-coral-a)',
+  },
+  {
+    slug: 'nav-pill',
+    span: 'tile--narrow',
+    title: 'Nav pill',
+    note: 'Gooey gliding puck',
+    tag: 'Nav',
+    tint: 'var(--sg-magenta-a)',
+  },
+  {
+    slug: 'button',
+    span: 'tile--wide',
+    title: 'Buttons',
+    note: 'Cushion press & ripple',
+    tag: 'Action',
+    tint: 'var(--sg-mint-a)',
+  },
+  {
+    slug: 'slider',
+    span: 'tile--mid',
+    title: 'Slider',
+    note: 'Spring-physics handle',
+    tag: 'Input',
+    tint: 'var(--sg-teal-a)',
+  },
+  {
+    slug: 'toggle',
+    span: 'tile--mid',
+    title: 'Toggles',
+    note: 'Circle to squircle',
+    tag: 'Action',
+    tint: 'var(--sg-blue-a)',
+  },
+  {
+    slug: 'chips',
+    span: 'tile--mid',
+    title: 'Chips',
+    note: 'Tactile filter pills',
+    tag: 'Input',
+    tint: 'var(--sg-green-soft-a)',
+  },
+  {
+    slug: 'theme-switcher',
+    span: 'tile--mid',
+    title: 'Theme switcher',
+    note: 'Three distinct rooms',
+    tag: 'Nav',
+    tint: 'var(--sg-blue-a)',
+  },
+]
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <a class="hero-badge" href={url('/changelog/')}>
+          <span class="hero-badge__dot"><Icon name="spark" /></span>
+          <strong>{SITE.version}</strong>
+          <span>First light</span>
+          <span class="hero-badge__sep" aria-hidden="true"></span>
+          <span>{COMPONENTS.length} components</span>
+        </a>
+
+        <h1 class="display">An interface you can <em>feel</em>.</h1>
+
+        <p class="lead">
+          Sea Glass is a tactile UI material made of light, frost and damped springs.
+          Pure CSS, twelve pigments, zero dependencies — nothing between you and the
+          material.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--ink" href="#components">
+            Explore the components
+            <Icon name="arrow-down" />
+          </a>
+          <a class="btn btn--ghost" href={url('/docs/introduction/')}>
+            Read the handbook
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><Icon name="package" /> {SITE.cssSize} · no runtime</span>
+          <span><Icon name="shield" /> 36/36 WCAG AA</span>
+          <span><Icon name="code" /> Pure CSS</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-stage>
+        <div class="stage-shell">
+          <div class="stage">
+            <span class="stage-label"><span class="stage-label__dot"></span> Material lab · live</span>
+
+            <span class="sg sg--coral hero-deco hero-deco--one" style="--sg-r: 38px; --sg-s: -1.2" aria-hidden="true"></span>
+            <span class="sg sg--blue hero-deco hero-deco--two" style="--sg-r: 26px; --sg-s: 1.4" aria-hidden="true"></span>
+
+            <div class="sg sg--card hero-player hero-piece" data-hero-player>
+              <div class="hero-player__top">
+                <div class="hero-player__art" aria-hidden="true"><Icon name="waves" /></div>
+                <div>
+                  <div class="hero-player__title">Tidal</div>
+                  <div class="hero-player__sub">Sea Glass Sessions · I</div>
+                </div>
+                <span class="hero-player__dot" aria-hidden="true"><Icon name="headphones" /></span>
+              </div>
+
+              <div class="hero-wave" aria-hidden="true">
+                {wave.map((height, index) => (
+                  <i style={`--h: ${height}; --d: ${index}`}></i>
+                ))}
+              </div>
+
+              <div class="hero-player__bottom">
+                <button
+                  class="sg sg--white sg--button sg--ripple hero-play"
+                  type="button"
+                  data-hero-play
+                  aria-label="Play the ambient preview"
+                  aria-pressed="false"
+                >
+                  <Icon name="play" class="ic-play" />
+                  <Icon name="pause" class="ic-pause" />
+                </button>
+                <span class="hero-player__time">0:37 / 3:24</span>
+              </div>
+            </div>
+
+            <button
+              class="sg sg--mint sg--button sg--ripple hero-theme hero-piece"
+              type="button"
+              data-theme-cycle
+              data-theme-orb
+              aria-label="Change palette (G)"
+              title="Change palette (G)"
+            >
+              <span aria-hidden="true">S</span>
+            </button>
+
+            <button
+              class="sg sg--amber sg--button sg--ripple hero-torch hero-piece"
+              type="button"
+              data-torch-toggle
+              aria-pressed="false"
+              aria-label="Flashlight spotlight"
+              title="Flashlight spotlight"
+            >
+              <Icon name="flashlight" />
+            </button>
+
+            <button
+              class="sg sg--blue sg--button sg--ripple hero-mode hero-piece"
+              type="button"
+              data-dusk-toggle
+              data-mode="day"
+              aria-pressed="false"
+              aria-label="Dusk mode"
+              title="Dusk mode"
+            >
+              <span class="icon-swap mode-moon"><Icon name="moon" /></span>
+              <span class="icon-swap mode-sun"><Icon name="sun" /></span>
+            </button>
+
+            <div class="stage-caption">
+              <span class="stage-caption__hint">
+                <Icon name="sun" />
+                <span data-stage-hint>Move your cursor — one light source</span>
+              </span>
+              <span class="stage-caption__read">Press G for palette</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stat-strip" data-reveal>
+      <div class="stat">
+        <strong>{COMPONENTS.length}</strong>
+        <span>documented components</span>
+      </div>
+      <div class="stat">
+        <strong>3</strong>
+        <span>curated rooms · 36/36 AA</span>
+      </div>
+      <div class="stat">
+        <strong>8</strong>
+        <span>optical layers</span>
+      </div>
+      <div class="stat">
+        <strong>0<em> KB</em></strong>
+        <span>runtime dependencies</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="material">
+    <div class="wrap" data-reveal>
+      <AnatomyLab ctaHref={url('/docs/light/')} ctaLabel="Read the light notes" />
+    </div>
+  </section>
+
+  <section class="section" id="components">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="eyebrow">The gallery</span>
+          <h2>Fifteen recipes. One grammar.</h2>
+          <p>
+            Every component is the same material plus a little honest layout.
+            Every demo below is live — press them, drag them, change the room.
+          </p>
+        </div>
+        <a class="section-head__link" href={url('/components/')}>
+          All {COMPONENTS.length} components
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+
+      <div class="bento" data-reveal>
+        {bento.map((tile) => (
+          <article class={`tile ${tile.span}`} style={`--tint: ${tile.tint}`}>
+            <div class="tile__stage">
+              <span class="tile__tag">{tile.tag}</span>
+
+              {tile.slug === 'tabs' && (
+                <div class="g-tabs mini-tabs" data-tabs>
+                  <div class="g-tabs__list sg sg--mint" role="tablist" aria-label="Example tabs">
+                    <span class="g-tabs__lens" aria-hidden="true"></span>
+                    <button class="g-tabs__tab" type="button" role="tab" aria-selected="true" tabindex="0" data-tab-item>Light</button>
+                    <button class="g-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab-item>Frost</button>
+                    <button class="g-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab-item>Springs</button>
+                  </div>
+                </div>
+              )}
+
+              {tile.slug === 'media-player' && (
+                <div class="mini-player sg sg--card" data-mini-player>
+                  <div class="mini-player__top">
+                    <span class="mini-player__art" aria-hidden="true"><Icon name="waves" /></span>
+                    <div class="mini-player__meta">
+                      <div class="mini-player__title">Tidal</div>
+                      <div class="mini-player__sub">Sea Glass Sessions · I</div>
+                    </div>
+                    <button class="mini-player__play" type="button" data-mini-play aria-label="Play preview" aria-pressed="false">
+                      <Icon name="play" class="ic-play" />
+                      <Icon name="pause" class="ic-pause" />
+                    </button>
+                  </div>
+                  <div class="mini-player__bar">
+                    <span class="mini-player__time">0:37</span>
+                    <div class="mini-wave" aria-hidden="true">
+                      {wave.slice(0, 18).map((height, index) => (
+                        <i class={index < 7 ? 'is-played' : ''} style={`--h: ${height}; --i: ${index}`}></i>
+                      ))}
+                    </div>
+                    <span class="mini-player__time">3:24</span>
+                  </div>
+                </div>
+              )}
+
+              {tile.slug === 'switch' && (
+                <div class="demo-row" style="gap: 14px">
+                  <button class="g-switch sg sg--gray sg--button" type="button" role="switch" aria-checked="true" aria-label="Pointer light" data-switch>
+                    <span class="g-switch__thumb" aria-hidden="true"></span>
+                  </button>
+                  <button class="g-switch sg sg--gray sg--button g-switch--coral" type="button" role="switch" aria-checked="false" aria-label="Caustics" data-switch>
+                    <span class="g-switch__thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+              )}
+
+              {tile.slug === 'nav-pill' && (
+                <div class="g-nav mini-nav sg sg--magenta" data-nav role="group" aria-label="Demo navigation">
+                  <span class="g-nav__puck" aria-hidden="true"></span>
+                  {[
+                    ['home', 'Home'],
+                    ['search', 'Search'],
+                    ['chat', 'Chat'],
+                    ['user', 'Profile'],
+                  ].map(([icon, label], index) => (
+                    <button class={`g-nav__btn ${index === 0 ? 'is-sel' : ''}`} type="button" data-nav-item tabindex={index === 0 ? 0 : -1} aria-label={label} aria-current={index === 0 ? 'page' : undefined}>
+                      <Icon name={icon} />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {tile.slug === 'button' && (
+                <div class="demo-row">
+                  <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm" type="button">Save</button>
+                  <button class="sg sg--coral sg--button sg--ripple g-btn g-btn--sm" type="button">
+                    <Icon name="plus" /> New
+                  </button>
+                  <button class="sg sg--blue sg--button sg--ripple g-btn g-btn--sm g-btn--icon" type="button" aria-label="Command menu">
+                    <Icon name="command" />
+                  </button>
+                </div>
+              )}
+
+              {tile.slug === 'slider' && (
+                <div class="g-slider mini-slider" data-slider role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--v: 64">
+                  <div class="sg sg--mint-track g-slider__track" aria-hidden="true"></div>
+                  <div class="sg sg--mint g-slider__fill" aria-hidden="true"><Icon name="sun" /></div>
+                  <div class="g-slider__handle" aria-hidden="true"></div>
+                </div>
+              )}
+
+              {tile.slug === 'toggle' && (
+                <div class="mini-toggle-row">
+                  <button class="sg sg--gray sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-dusk-toggle aria-pressed="false" aria-label="Dusk mode">
+                    <Icon name="moon" />
+                  </button>
+                  <button class="sg sg--mint sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-toggle aria-pressed="false" aria-label="Notifications">
+                    <Icon name="bell" />
+                  </button>
+                  <button class="sg sg--blue sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-toggle aria-pressed="true" aria-label="Wi-Fi">
+                    <Icon name="wifi" />
+                  </button>
+                </div>
+              )}
+
+              {tile.slug === 'chips' && (
+                <div class="g-chips mini-chips" data-chips role="group" aria-label="Example filters">
+                  <button class="g-chip" type="button" aria-pressed="true">Sea glass</button>
+                  <button class="g-chip" type="button" aria-pressed="false">Tidal</button>
+                  <button class="g-chip" type="button" aria-pressed="false">Field notes</button>
+                </div>
+              )}
+
+              {tile.slug === 'theme-switcher' && (
+                <div class="g-theme-pill mini-theme sg sg--white" role="group" aria-label="Theme">
+                  {THEMES.map((theme) => {
+                    const swatchPairs: Record<string, [string, string]> = {
+                      sea: [theme.slots.mint[1], theme.slots.coral[1]],
+                      dune: [theme.slots.mint[1], theme.slots.amber[1]],
+                      mineral: [theme.slots.blue[1], theme.slots.gray[1]],
+                    }
+                    const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+                    return (
+                      <button
+                        class="g-theme-pill__swatch"
+                        type="button"
+                        data-theme-value={theme.id}
+                        aria-pressed={theme.id === 'sea' ? 'true' : 'false'}
+                        aria-label={theme.name}
+                        title={theme.name}
+                        style={`--a: ${a}; --b: ${b}`}
+                      />
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+
+            <a class="tile__foot" href={url(`/components/${tile.slug}/`)} aria-label={`Open ${tile.title}`}>
+              <div>
+                <h3>{tile.title}</h3>
+                <p>{tile.note}</p>
+              </div>
+              <span class="tile__arrow" aria-hidden="true">
+                <Icon name="arrow-up-right" />
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="themes">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="eyebrow">Pigments</span>
+          <h2>Three rooms. One material.</h2>
+          <p>
+            A theme is 36 pigment values and three room colours. Components never
+            hard-code a colour, so the whole page can change its weather at once.
+          </p>
+        </div>
+        <a class="section-head__link" href={url('/themes/')}>
+          Open theme studio
+          <Icon name="palette" />
+        </a>
+      </div>
+
+      <div data-reveal>
+        <ThemeGrid />
+      </div>
+
+      <div class="theme-section-foot" data-reveal>
+        <p>
+          Choose a palette here and the entire site follows — the glass, the room,
+          the ink and every component on every page. Your choice is remembered.
+        </p>
+        <a class="btn btn--ghost btn--sm" href={url('/themes/')}>
+          Edit your own theme
+          <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="build">
+    <div class="wrap">
+      <div class="ai-band" data-reveal>
+        <div class="ai-card">
+          <span class="eyebrow">For agents</span>
+          <h3>A design system an agent can read.</h3>
+          <p>
+            Every page has a Markdown mirror, every component has a machine-readable
+            entry, and the whole material is {SITE.cssSize} of text. Point a model at the file,
+            not a screenshot.
+          </p>
+
+          <div class="ai-card__files">
+            {aiFiles.map(([name, note]) => (
+              <a class="ai-card__file" href={url(`/${name}`)} target="_blank">
+                <Icon name="book" />
+                {name}
+                <span>{note}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="install-panel" data-copy-scope>
+          <div class="install-panel__head">
+            <span class="dot dot--live"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span style="margin-left:8px">terminal — get the source</span>
+            <button class="copy-btn copy-btn--inline" type="button" data-copy aria-label="Copy install commands">
+              <Icon name="copy" />
+            </button>
+          </div>
+          <pre><code>git clone https://github.com/danielsolo707/sea-glass-ui
+cd sea-glass-ui
+npm install
+npm run dev</code></pre>
+          <div class="install-panel__foot">
+            <span>Or drop two files into any page:</span>
+            <a class="copy-inline" href={url('/sea-glass.css')} download>
+              <Icon name="download" /> sea-glass.css
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div>
+          <h2>Take a piece of the sea.</h2>
+          <p>
+            One material file, fifteen recipes and a handbook. MIT licensed, no build
+            required, no lock-in.
+          </p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--ink" href={url('/docs/installation/')}>
+            Install Sea Glass
+            <Icon name="download" />
+          </a>
+          <a class="btn btn--ghost" href={SITE.repo} target="_blank" rel="noreferrer">
+            <Icon name="github" /> Star on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro'
+---
+
+<div class="demo-slider" data-slider-demo>
+  <div
+    class="g-slider"
+    data-slider
+    role="slider"
+    tabindex="0"
+    aria-label="Brightness"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="72"
+    style="--v: 72"
+  >
+    <div class="sg sg--mint-track g-slider__track" aria-hidden="true"></div>
+    <div class="sg sg--mint g-slider__fill" aria-hidden="true">
+      <Icon name="sun" />
+    </div>
+    <div class="g-slider__handle" aria-hidden="true"></div>
+  </div>
+
+  <div class="g-slider__meta">
+    <span>Brightness</span>
+    <span><b data-slider-out>72</b>%</span>
+  </div>
+</div>

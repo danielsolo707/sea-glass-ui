@@ -1,0 +1,25 @@
+---
+import Icon from '../Icon.astro'
+
+const items = [
+  { label: 'Today', selected: false },
+  { label: 'Week', selected: true },
+  { label: 'Month', selected: false },
+]
+---
+
+<div class="g-seg" data-seg role="radiogroup" aria-label="Timeframe">
+  {items.map((item, index) => (
+    <button
+      class={`sg ${item.selected ? 'sg--green is-sel' : 'sg--green-soft'} sg--button sg--ripple g-seg__item`}
+      style={`--sg-s: ${index === 1 ? -0.7 : 0.6}`}
+      type="button"
+      role="radio"
+      aria-checked={item.selected ? 'true' : 'false'}
+      tabindex={item.selected ? 0 : -1}
+    >
+      <span class="g-seg__check" aria-hidden="true"><Icon name="check" /></span>
+      {item.label}
+    </button>
+  ))}
+</div>

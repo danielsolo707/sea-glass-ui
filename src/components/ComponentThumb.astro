@@ -1,0 +1,234 @@
+---
+import Icon from './Icon.astro'
+import { THEMES } from '../data/themes.mjs'
+
+interface Props {
+  slug: string
+}
+
+const { slug } = Astro.props
+const uid = Math.random().toString(36).slice(2, 7)
+const dlgId = `sg-thumb-dlg-${uid}`
+const fabId = `sg-thumb-fab-${uid}`
+const bars = [0.3, 0.6, 0.4, 0.8, 0.5, 0.9, 0.35, 0.7, 0.45, 0.85, 0.55, 0.75, 0.4, 0.65, 0.5, 0.88, 0.42, 0.72]
+---
+
+<div class="thumb" data-thumb={slug}>
+  {slug === 'button' && (
+    <div class="thumb-row">
+      <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm" type="button">Save</button>
+      <button class="sg sg--coral sg--button sg--ripple g-btn g-btn--sm g-btn--icon" type="button" aria-label="Add">
+        <Icon name="plus" />
+      </button>
+    </div>
+  )}
+
+  {slug === 'toggle' && (
+    <div class="thumb-row">
+      <button class="sg sg--mint sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-toggle aria-pressed="true" aria-label="Wi-Fi">
+        <Icon name="wifi" />
+      </button>
+      <button class="sg sg--blue sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-toggle aria-pressed="false" aria-label="Alerts">
+        <Icon name="bell" />
+      </button>
+      <button class="sg sg--gray sg--button sg--ripple g-toggle g-toggle--sm" type="button" data-toggle aria-pressed="false" aria-label="Flashlight">
+        <Icon name="flashlight" />
+      </button>
+    </div>
+  )}
+
+  {slug === 'switch' && (
+    <div class="thumb-row" style="gap: 14px">
+      <button class="g-switch sg sg--gray sg--button" type="button" role="switch" aria-checked="true" aria-label="Pointer light" data-switch>
+        <span class="g-switch__thumb" aria-hidden="true"></span>
+      </button>
+      <button class="g-switch sg sg--gray sg--button g-switch--coral" type="button" role="switch" aria-checked="false" aria-label="Caustics" data-switch>
+        <span class="g-switch__thumb" aria-hidden="true"></span>
+      </button>
+    </div>
+  )}
+
+  {slug === 'segmented' && (
+    <div class="g-seg thumb-seg" data-seg role="radiogroup" aria-label="View">
+      {['Day', 'Week', 'Month'].map((label, index) => (
+        <button
+          class={`sg ${index === 1 ? 'sg--green is-sel' : 'sg--green-soft'} sg--button sg--ripple g-seg__item`}
+          type="button"
+          role="radio"
+          aria-checked={index === 1 ? 'true' : 'false'}
+          tabindex={index === 1 ? 0 : -1}
+        >
+          <span class="g-seg__check" aria-hidden="true"><Icon name="check" /></span>
+          {label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  {slug === 'slider' && (
+    <div class="g-slider mini-slider" data-slider role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" style="--v: 58">
+      <div class="sg sg--mint-track g-slider__track" aria-hidden="true"></div>
+      <div class="sg sg--mint g-slider__fill" aria-hidden="true"><Icon name="sun" /></div>
+      <div class="g-slider__handle" aria-hidden="true"></div>
+    </div>
+  )}
+
+  {slug === 'chips' && (
+    <div class="g-chips mini-chips" data-chips role="group" aria-label="Example filters">
+      <button class="g-chip" type="button" aria-pressed="true">Sea glass</button>
+      <button class="g-chip" type="button" aria-pressed="false">Tidal</button>
+      <button class="g-chip" type="button" aria-pressed="false">Notes</button>
+    </div>
+  )}
+
+  {slug === 'search-ai' && (
+    <div class="mini-search sg sg--blue">
+      <Icon name="search" />
+      <span>Search or ask</span>
+      <button class="mini-search__ai" type="button" data-search-open aria-label="Open command search">
+        <Icon name="sparkles" /> AI
+      </button>
+    </div>
+  )}
+
+  {slug === 'tabs' && (
+    <div class="g-tabs mini-tabs" data-tabs>
+      <div class="g-tabs__list sg sg--mint" role="tablist" aria-label="Example tabs">
+        <span class="g-tabs__lens" aria-hidden="true"></span>
+        <button class="g-tabs__tab" type="button" role="tab" aria-selected="true" tabindex="0" data-tab-item>Light</button>
+        <button class="g-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab-item>Frost</button>
+        <button class="g-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab-item>Springs</button>
+      </div>
+    </div>
+  )}
+
+  {slug === 'nav-pill' && (
+    <div class="g-nav mini-nav sg sg--magenta" data-nav role="group" aria-label="Demo navigation">
+      <span class="g-nav__puck" aria-hidden="true"></span>
+      {[
+        ['home', 'Home'],
+        ['search', 'Search'],
+        ['chat', 'Chat'],
+        ['user', 'Profile'],
+      ].map(([icon, label], index) => (
+        <button class={`g-nav__btn ${index === 0 ? 'is-sel' : ''}`} type="button" data-nav-item tabindex={index === 0 ? 0 : -1} aria-label={label} aria-current={index === 0 ? 'page' : undefined}>
+          <Icon name={icon} />
+        </button>
+      ))}
+    </div>
+  )}
+
+  {slug === 'media-player' && (
+    <div class="mini-player sg sg--card" data-mini-player>
+      <div class="mini-player__top">
+        <span class="mini-player__art" aria-hidden="true"><Icon name="waves" /></span>
+        <div class="mini-player__meta">
+          <div class="mini-player__title">Tidal</div>
+          <div class="mini-player__sub">Sea Glass Sessions · I</div>
+        </div>
+        <button class="mini-player__play" type="button" data-mini-play aria-label="Play preview" aria-pressed="false">
+          <Icon name="play" class="ic-play" />
+          <Icon name="pause" class="ic-pause" />
+        </button>
+      </div>
+      <div class="mini-player__bar">
+        <span class="mini-player__time">0:37</span>
+        <div class="mini-wave" aria-hidden="true">
+          {bars.map((height, index) => (
+            <i class={index < 7 ? 'is-played' : ''} style={`--h: ${height}; --i: ${index}`}></i>
+          ))}
+        </div>
+        <span class="mini-player__time">3:24</span>
+      </div>
+    </div>
+  )}
+
+  {slug === 'toast' && (
+    <div class="g-toast-stage" data-toast-demo>
+      <button class="sg sg--white sg--button sg--ripple g-btn g-btn--sm" type="button" data-toast-show style="margin-bottom: 48px">
+        <Icon name="copy" /> Trigger toast
+      </button>
+      <div class="g-toast sg sg--gray is-visible" role="status" data-toast>
+        <span data-toast-msg>Palette saved</span>
+        <button class="g-toast__action" type="button" data-toast-action>Undo</button>
+      </div>
+    </div>
+  )}
+
+  {slug === 'fab' && (
+    <div class="g-fab mini-fab" data-fab>
+      <div class="g-fab__menu" id={fabId} role="menu" aria-label="Quick create">
+        <button class="g-fab__item sg sg--amber sg--button sg--ripple" type="button" role="menuitem" style="--fi: 1" data-fab-action="Audio">
+          <Icon name="music" /> Audio
+        </button>
+        <button class="g-fab__item sg sg--amber sg--button sg--ripple" type="button" role="menuitem" style="--fi: 0" data-fab-action="Image">
+          <Icon name="image" /> Image
+        </button>
+      </div>
+      <button class="g-fab__btn sg sg--coral sg--button sg--ripple" type="button" data-fab-trigger aria-label="Create" aria-expanded="false" aria-controls={fabId}>
+        <Icon name="plus" />
+      </button>
+    </div>
+  )}
+
+  {slug === 'card' && (
+    <article class="g-card mini-card sg sg--card">
+      <div class="g-card__top">
+        <div class="g-card__icon" aria-hidden="true"><Icon name="book" /></div>
+        <div>
+          <h3 class="g-card__title">Tide pool study</h3>
+          <p class="g-card__sub">Field notes · 04</p>
+        </div>
+      </div>
+      <p class="g-card__body">Six pigments sampled at the morning low tide.</p>
+      <div class="g-card__tags">
+        <span class="g-card__tag">Color</span>
+        <span class="g-card__tag">Optics</span>
+      </div>
+    </article>
+  )}
+
+  {slug === 'dialog' && (
+    <div class="thumb-row">
+      <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm" type="button" data-dialog-open={dlgId}>
+        <Icon name="maximize" /> Open sheet
+      </button>
+      <dialog class="g-dialog sg sg--white" id={dlgId} aria-labelledby={`${dlgId}-t`} data-dialog>
+        <div class="g-dialog__head">
+          <h3 class="g-dialog__title" id={`${dlgId}-t`}>Frosted dialog</h3>
+          <button class="g-dialog__close" type="button" data-dialog-close aria-label="Close dialog">
+            <Icon name="x" />
+          </button>
+        </div>
+        <p class="g-dialog__body">Native <code>&lt;dialog&gt;</code> with damped-spring entry and focus trapping.</p>
+        <div class="g-dialog__foot">
+          <button class="sg sg--mint sg--button sg--ripple g-btn g-btn--sm" type="button" data-dialog-close>Done</button>
+        </div>
+      </dialog>
+    </div>
+  )}
+
+  {slug === 'theme-switcher' && (
+    <div class="g-theme-pill mini-theme sg sg--white" role="group" aria-label="Theme">
+      {THEMES.map((theme) => {
+        const swatchPairs: Record<string, [string, string]> = {
+          sea: [theme.slots.mint[1], theme.slots.coral[1]],
+          dune: [theme.slots.mint[1], theme.slots.amber[1]],
+          mineral: [theme.slots.blue[1], theme.slots.gray[1]],
+        }
+        const [a, b] = swatchPairs[theme.id] ?? theme.slots.mint
+        return (
+          <button
+            class="g-theme-pill__swatch"
+            type="button"
+            data-theme-value={theme.id}
+            aria-pressed={theme.id === 'sea' ? 'true' : 'false'}
+            aria-label={theme.name}
+            title={theme.name}
+            style={`--a: ${a}; --b: ${b}`}
+          />
+        )
+      })}
+    </div>
+  )}
+</div>

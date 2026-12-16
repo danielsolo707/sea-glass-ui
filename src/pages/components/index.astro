@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro'
+import Icon from '../../components/Icon.astro'
+import ComponentThumb from '../../components/ComponentThumb.astro'
+import { COMPONENTS, COMPONENT_GROUPS } from '../../data/components'
+import { SITE } from '../../data/site'
+import { url } from '../../lib/url'
+
+const tone: Record<string, string> = {
+  Actions: 'var(--sg-mint-a)',
+  Input: 'var(--sg-blue-a)',
+  Navigation: 'var(--sg-magenta-a)',
+  Content: 'var(--sg-amber-a)',
+}
+
+const groups = COMPONENT_GROUPS.map((group) => ({
+  ...group,
+  pages: group.slugs.map((slug) => COMPONENTS.find((component) => component.slug === slug)).filter(Boolean),
+}))
+---
+
+<Base
+  title="Components — Sea Glass UI"
+  description="Fifteen documented Sea Glass components: buttons, toggles, switches, segmented controls, sliders, chips, search and AI, tabs, navigation, media, toasts, speed-dials, cards, dialogs and theme switching."
+  current="components"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">The gallery</span>
+          <h1 class="display page-hero__title">Fifteen pieces<br />of glass.</h1>
+          <p class="lead">
+            Each recipe is the material plus a small amount of honest layout. Every
+            tile below is live — try it right here, then open the page for source,
+            tokens and accessibility notes.
+          </p>
+          <div class="catalog-jump">
+            {COMPONENT_GROUPS.map((group) => (
+              <a class="catalog-jump__item" href={`#${group.label.toLowerCase()}`}>
+                <span>{group.label}</span>
+                <small>{String(group.slugs.length).padStart(2, '0')}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="catalog-stack" aria-hidden="true">
+          <span class="sg sg--mint catalog-stack__piece" style="--sg-r: 30px"><Icon name="waves" /></span>
+          <span class="sg sg--coral catalog-stack__piece" style="--sg-r: 24px"><Icon name="sparkles" /></span>
+          <span class="sg sg--blue catalog-stack__piece" style="--sg-r: 999px"><Icon name="play" /></span>
+          <span class="sg sg--amber catalog-stack__piece" style="--sg-r: 22px"><Icon name="sun" /></span>
+          <span class="catalog-stack__caption">{COMPONENTS.length} recipes · one material</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      {groups.map((group) => (
+        <div class="catalog-group" id={group.label.toLowerCase()} data-reveal>
+          <div class="catalog-group__head">
+            <span class="eyebrow">{group.label}</span>
+            <span class="catalog-group__line" aria-hidden="true"></span>
+            <span class="catalog-group__count">{String(group.pages.length).padStart(2, '0')}</span>
+          </div>
+
+          <div class="catalog">
+            {group.pages.map((component) => component && (
+              <article class="catalog-card" style={`--tint: ${tone[component.category]}`}>
+                <div class="catalog-card__stage">
+                  <span class="catalog-card__num">{String(COMPONENTS.indexOf(component) + 1).padStart(2, '0')}</span>
+                  <ComponentThumb slug={component.slug} />
+                </div>
+                <a class="catalog-card__foot" href={url(`/components/${component.slug}/`)} aria-label={`Open ${component.name} documentation`}>
+                  <div>
+                    <h2>{component.name}</h2>
+                    <p>{component.tagline}</p>
+                  </div>
+                  <span class="catalog-card__arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="catalog-note" data-reveal>
+        <div>
+          <span class="eyebrow">Missing something?</span>
+          <h2>Command menus, date strips and RTL are on the roadmap.</h2>
+          <p>
+            Every recipe ships only when it is keyboard-operable, contrast-checked
+            and documented. Issues and pull requests are open.
+          </p>
+        </div>
+        <div class="catalog-note__actions">
+          <a class="btn btn--ghost btn--sm" href={url('/changelog/')}>
+            <Icon name="clock" /> Roadmap
+          </a>
+          <a class="btn btn--ink btn--sm" href={`${SITE.repo}/issues`} target="_blank" rel="noreferrer">
+            <Icon name="github" /> Request a component
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

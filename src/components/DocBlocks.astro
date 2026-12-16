@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro'
+import CodeBlock from './CodeBlock.astro'
+import Demo from './Demo.astro'
+import type { Block } from '../data/docs'
+import { inline } from '../lib/inline'
+import { headingId } from '../lib/toc'
+
+interface Props {
+  blocks: Block[]
+}
+
+const { blocks } = Astro.props
+
+const calloutIcon = {
+  tip: 'lightbulb',
+  note: 'info',
+  warn: 'alert',
+} as const
+---
+
+<div class="prose">
+  {blocks.map((block, index) => {
+    if (block.t === 'h2') {
+      return <h2 id={headingId(block, index, blocks)}>{block.text}</h2>
+    }
+
+    if (block.t === 'h3') {
+      return <h3 id={headingId(block, index, blocks)}>{block.text}</h3>
+    }
+
+    if (block.t === 'p') {
+      return <p set:html={inline(block.text)} />
+    }
+
+    if (block.t === 'ul') {
+      return <ul>{block.items.map((item) => <li set:html={inline(item)} />)}</ul>
+    }
+
+    if (block.t === 'ol') {
+      return <ol>{block.items.map((item) => <li set:html={inline(item)} />)}</ol>
+    }
+
+    if (block.t === 'quote') {
+      return (
+        <blockquote class="doc-quote">
+          <p set:html={inline(block.text)} />
+          {block.cite && <cite>— {block.cite}</cite>}
+        </blockquote>
+      )
+    }
+
+    if (block.t === 'callout') {
+      return (
+        <aside class={`callout callout--${block.tone}`}>
+          <span class="callout__icon"><Icon name={calloutIcon[block.tone]} /></span>
+          <div>
+            <strong>{block.title ?? (block.tone === 'warn' ? 'Careful' : block.tone === 'tip' ? 'Tip' : 'Note')}</strong>{' '}
+            <span set:html={inline(block.text)} />
+          </div>
+        </aside>
+      )
+    }
+
+    if (block.t === 'code') {
+      return <CodeBlock code={block.code} lang={block.lang} title={block.title} />
+    }
+
+    if (block.t === 'table') {
+      return (
+        <div class="table-scroll">
+          <table class="api-table">
+            <thead>
+              <tr>{block.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr>{row.map((cell) => <td set:html={inline(cell)} />)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+
+    if (block.t === 'demo') {
+      return (
+        <figure class="demo-embed">
+          <div class="demo-embed__inner"><Demo name={block.name} /></div>
+          {block.caption && <figcaption class="demo-caption" set:html={inline(block.caption)} />}
+        </figure>
+      )
+    }
+
+    if (block.t === 'dl') {
+      return (
+        <dl class="doc-dl">
+          {block.items.map(([term, value]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd set:html={inline(value)} />
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    return null
+  })}
+</div>

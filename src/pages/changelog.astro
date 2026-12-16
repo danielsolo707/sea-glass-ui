@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { CHANGELOG, ROADMAP, SITE } from '../data/site'
+import { url } from '../lib/url'
+
+const latest = CHANGELOG[0]
+const colors = ['mint', 'coral', 'amber', 'blue', 'magenta']
+---
+
+<Base
+  title="Changelog — Sea Glass UI"
+  description="What shipped in Sea Glass UI 1.0.0, what changed, what was fixed, and the road ahead."
+  current="changelog"
+>
+  <section class="page-hero page-hero--changelog">
+    <div class="wrap">
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow">Changelog</span>
+          <h1 class="display page-hero__title">First light,<br />then the tide.</h1>
+          <p class="lead">
+            Sea Glass is versioned like the material it is: publicly, in plain
+            language, with every token and fix accounted for. This is where the
+            waterline moves.
+          </p>
+          <div class="hero-actions" style="margin-top:28px">
+            <a class="btn btn--ink" href={url('/docs/introduction/')}>
+              Read the handbook
+              <Icon name="arrow-right" />
+            </a>
+            <a class="btn btn--ghost" href={SITE.repo} target="_blank" rel="noreferrer">
+              <Icon name="github" /> Watch the repo
+            </a>
+          </div>
+        </div>
+
+        <div class="release-hero" aria-hidden="true">
+          <span class="release-hero__ring"></span>
+          <span class="sg sg--mint release-hero__piece">
+            <strong>1.0</strong>
+            <small>first light</small>
+          </span>
+          <span class="release-hero__date">December 16, 2026</span>
+          <span class="release-hero__note">15 components · 5 themes · 0 dependencies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="padding-top:12px">
+    <div class="wrap">
+      <div class="release" data-reveal>
+        <div class="release__rail">
+          <span class="release__version">{latest.version}</span>
+          <span class="release__date">{latest.date}</span>
+          <span class="release__tag">Current</span>
+        </div>
+
+        <div class="release__body">
+          <span class="eyebrow">{latest.title}</span>
+          <h2 class="release__title">The material, documented as a system.</h2>
+          <p class="release__summary">{latest.summary}</p>
+
+          <div class="release__grid">
+            <div class="release__group">
+              <h3><span class="release__dot release__dot--add"></span> Added</h3>
+              <ul>
+                {latest.added.map((item) => <li set:html={item.replace(/`([^`]+)`/g, '<code>$1</code>')} />)}
+              </ul>
+            </div>
+
+            <div class="release__group">
+              <h3><span class="release__dot release__dot--change"></span> Changed</h3>
+              <ul>
+                {latest.changed.map((item) => <li set:html={item.replace(/`([^`]+)`/g, '<code>$1</code>')} />)}
+              </ul>
+            </div>
+
+            <div class="release__group">
+              <h3><span class="release__dot release__dot--fix"></span> Fixed</h3>
+              <ul>
+                {latest.fixed.map((item) => <li set:html={item.replace(/`([^`]+)`/g, '<code>$1</code>')} />)}
+              </ul>
+            </div>
+          </div>
+
+          <div class="release__foot">
+            <a class="docs-action" href={`${SITE.repo}/releases/tag/v${latest.version}`} target="_blank" rel="noreferrer">
+              <Icon name="github" /> Release on GitHub
+            </a>
+            <a class="docs-action" href={url('/sea-glass.css')} download>
+              <Icon name="download" /> Get {latest.version}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="release-history" data-reveal>
+        <div class="release-history__line" aria-hidden="true"></div>
+        <div class="release-history__row">
+          <span class="release-history__dot" aria-hidden="true"></span>
+          <div>
+            <strong>Before 1.0.0</strong>
+            <p>
+              Sea Glass existed as a single-file demo: one page, one palette and a
+              handful of interactions. 1.0.0 is the point where the demo became a
+              design language with a grammar, a token contract and documentation.
+            </p>
+          </div>
+          <span class="release-history__meta">{SITE.license} · open source</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          <span class="eyebrow">Roadmap</span>
+          <h2>What the next tide brings.</h2>
+          <p>
+            No dates are promised, only direction. Items move to the changelog when
+            they are real, tested and documented — not when they are announced.
+          </p>
+        </div>
+        <a class="section-head__link" href={`${SITE.repo}/issues`} target="_blank" rel="noreferrer">
+          Discuss an item
+          <Icon name="arrow-up-right" />
+        </a>
+      </div>
+
+      <div class="roadmap-grid" data-reveal>
+        {ROADMAP.map((item, index) => (
+          <article class="roadmap-card">
+            <span class="roadmap-card__num">{String(index + 1).padStart(2, '0')}</span>
+            <span class={`sg sg--${colors[index % colors.length]} roadmap-card__orb`} aria-hidden="true"></span>
+            <p>{item}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="cta-band cta-band--slim" data-reveal>
+        <div>
+          <h2>Build the next piece with us.</h2>
+          <p>Issues, component requests and contrast fixes are all welcome.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--ink" href={`${SITE.repo}/issues`} target="_blank" rel="noreferrer">
+            <Icon name="github" /> Open an issue
+          </a>
+          <a class="btn btn--ghost" href={url('/docs/ai/')}>
+            Read the AI contract <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,65 @@
+---
+import { THEMES, SLOTS, contrast } from '../../data/themes.mjs'
+
+const labels: Record<string, string> = {
+  blue: 'Blue',
+  green: 'Green',
+  greenSoft: 'Green soft',
+  mint: 'Mint',
+  mintTrack: 'Mint track',
+  magenta: 'Magenta',
+  card: 'Card',
+  coral: 'Coral',
+  teal: 'Teal',
+  amber: 'Amber',
+  gray: 'Gray',
+  white: 'White',
+}
+
+const rows = SLOTS.map((slot) => {
+  const cells = THEMES.map((theme) => {
+    const [a, b, ink] = theme.slots[slot]
+    const value = Math.min(contrast(ink, a), contrast(ink, b))
+    return { value, a, b, ink, pass: value >= 4.5 }
+  })
+  return { slot, cells }
+})
+
+const total = rows.length * THEMES.length
+const passing = rows.reduce((sum, row) => sum + row.cells.filter((cell) => cell.pass).length, 0)
+---
+
+<div class="contrast-lab">
+  <div class="contrast-scroll">
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th scope="col">Pigment</th>
+          {THEMES.map((theme) => <th scope="col">{theme.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>
+              <span class="contrast-swatch" aria-hidden="true" style={`--a: ${row.cells[0].a}; --b: ${row.cells[0].b}`}></span>
+              {labels[row.slot]}
+            </td>
+            {row.cells.map((cell) => (
+              <td>
+                <span class={`contrast-cell ${cell.pass ? 'is-pass' : 'is-fail'}`}>
+                  {cell.value.toFixed(1)}
+                  <small>{cell.value >= 7 ? 'AAA' : cell.pass ? 'AA' : 'FAIL'}</small>
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="contrast-summary">
+    <strong>{passing}/{total}</strong> pigment pairs pass WCAG AA (4.5:1) against both gradient stops.
+    Ink is measured against the lighter and the darker stop; the lower number is shown.
+  </p>
+</div>

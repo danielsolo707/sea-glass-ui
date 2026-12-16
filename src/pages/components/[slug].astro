@@ -1,0 +1,150 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro'
+import Icon from '../../components/Icon.astro'
+import ComponentDemo from '../../components/ComponentDemo.astro'
+import { COMPONENTS, COMPONENT_MAP } from '../../data/components'
+import { SITE } from '../../data/site'
+import { inline } from '../../lib/inline'
+import { url } from '../../lib/url'
+
+export function getStaticPaths() {
+  return COMPONENTS.map((component, index) => ({
+    params: { slug: component.slug },
+    props: {
+      component,
+      prev: index > 0 ? COMPONENTS[index - 1] : null,
+      next: index < COMPONENTS.length - 1 ? COMPONENTS[index + 1] : null,
+    },
+  }))
+}
+
+const { component, prev, next } = Astro.props
+
+const toc = [
+  { id: 'usage', text: 'Usage & avoid', depth: 2 as const },
+  { id: 'anatomy', text: 'Anatomy', depth: 2 as const },
+  { id: 'behavior', text: 'Behavior', depth: 2 as const },
+  { id: 'accessibility', text: 'Accessibility', depth: 2 as const },
+  { id: 'api', text: 'API', depth: 2 as const },
+  { id: 'related', text: 'Related', depth: 2 as const },
+]
+---
+
+<DocLayout
+  title={component.name}
+  description={component.description}
+  current="components"
+  componentSlug={component.slug}
+  crumbs={[
+    { label: 'Components', href: '/components/' },
+    { label: component.name },
+  ]}
+  toc={toc}
+  markdownHref={url(`/components/${component.slug}.md`)}
+  githubHref={`${SITE.repo}/blob/main/src/data/components.ts`}
+  badge={`${component.category} · ${component.since}`}
+  badgeTone="new"
+  prev={prev ? { label: prev.name, href: `/components/${prev.slug}/` } : null}
+  next={next ? { label: next.name, href: `/components/${next.slug}/` } : null}
+>
+  <ComponentDemo slug={component.slug} snippets={component.snippets} />
+
+  <div class="comp-section" id="usage">
+    <h2>Usage &amp; avoid</h2>
+    <div class="guideline-grid">
+      <div class="guide-card guide-card--do">
+        <h3><Icon name="check" /> Do</h3>
+        <ul>
+          {component.usage.map((item) => <li set:html={inline(item)} />)}
+        </ul>
+      </div>
+      <div class="guide-card guide-card--avoid">
+        <h3><Icon name="x" /> Avoid</h3>
+        <ul>
+          {component.avoid.map((item) => <li set:html={inline(item)} />)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-section" id="anatomy">
+    <h2>Anatomy</h2>
+    <div class="anatomy-steps">
+      {component.anatomy.map(([term, value], index) => (
+        <div class="anatomy-step">
+          <span class="anatomy-step__num">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 set:html={inline(term)} />
+            <p set:html={inline(value)} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="comp-section" id="behavior">
+    <h2>Behavior</h2>
+    <ul class="behavior-list">
+      {component.behavior.map((item) => <li set:html={inline(item)} />)}
+    </ul>
+  </div>
+
+  <div class="comp-section" id="accessibility">
+    <h2>Accessibility</h2>
+    <div class="a11y-panel">
+      <span class="a11y-panel__icon"><Icon name="shield" /></span>
+      <div>
+        <strong>The contract</strong>
+        <ul>
+          {component.accessibility.map((item) => <li set:html={inline(item)} />)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-section" id="api">
+    <h2>API</h2>
+    <p>
+      Sea Glass is CSS first. The “API” is a set of classes, custom properties and
+      ARIA attributes — no JavaScript framework required.
+    </p>
+    <div class="table-scroll">
+      <table class="api-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Default</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {component.props.map((prop) => (
+            <tr>
+              <td set:html={inline(prop.name)} />
+              <td set:html={inline(prop.type)} />
+              <td><code>{prop.default}</code></td>
+              <td set:html={inline(prop.description)} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="comp-section" id="related">
+    <h2>Related</h2>
+    <div class="related-grid">
+      {component.related.map((slug) => {
+        const related = COMPONENT_MAP[slug]
+        return related ? (
+          <a class="related-card" href={url(`/components/${related.slug}/`)}>
+            <span>{related.category}</span>
+            <strong>{related.name}</strong>
+            <small>{related.tagline}</small>
+          </a>
+        ) : null
+      })}
+    </div>
+  </div>
+</DocLayout>

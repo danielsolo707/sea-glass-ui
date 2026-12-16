@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro'
+import { SEARCH_ITEMS } from '../data/search'
+import { SITE } from '../data/site'
+
+const data = JSON.stringify(SEARCH_ITEMS).replace(/</g, '\\u003c')
+---
+
+<dialog class="cmdk" data-search-dialog aria-label="Search Sea Glass UI">
+  <div class="cmdk__head">
+    <Icon name="search" />
+    <label class="visually-hidden" for="cmdk-input">Search documentation and components</label>
+    <input
+      class="cmdk__input"
+      id="cmdk-input"
+      type="search"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="cmdk-results"
+      aria-expanded="false"
+      placeholder="Search docs, components, tokens…"
+      autocomplete="off"
+      spellcheck="false"
+      data-search-input
+    />
+    <kbd class="cmdk__esc">esc</kbd>
+  </div>
+
+  <div class="cmdk__body" id="cmdk-results" data-search-results role="listbox" aria-label="Search results"></div>
+
+  <div class="cmdk__foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <span><kbd>↵</kbd> open</span>
+    <span><kbd>esc</kbd> close</span>
+    <span style="margin-left:auto">Sea Glass UI v{SITE.version}</span>
+  </div>
+</dialog>
+
+<script type="application/json" id="sg-search-data" set:html={data}></script>

@@ -1,0 +1,33 @@
+{
+  "name": "sea-glass-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tactile, pastel glass design system built from light, frost and real spring motion.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "css": "node scripts/build-css.mjs",
+    "predev": "npm run css",
+    "dev": "astro dev",
+    "prebuild": "npm run css",
+    "build": "astro build && node scripts/verify-build.mjs",
+    "verify": "node scripts/verify-build.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2"
+  }
+}

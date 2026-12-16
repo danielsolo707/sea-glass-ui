@@ -1,0 +1,67 @@
+---
+import Icon from '../Icon.astro'
+
+const tracks = [
+  { title: 'Tidal', sub: 'Sea Glass Sessions · I', duration: 204, elapsed: 37, tone: 'amber', icon: 'waves' },
+  { title: 'Low tide', sub: 'Sea Glass Sessions · II', duration: 186, elapsed: 64, tone: 'blue', icon: 'cloud' },
+  { title: 'Driftwood', sub: 'Sea Glass Sessions · III', duration: 231, elapsed: 12, tone: 'magenta', icon: 'star' },
+]
+---
+
+<div class="g-media sg sg--card" data-media data-track="0">
+  <div class="g-media__top">
+    <div class="g-media__art" aria-hidden="true" data-media-art>
+      <Icon name="waves" />
+    </div>
+    <div class="g-media__meta">
+      <div class="g-media__title" data-media-title>Tidal</div>
+      <div class="g-media__sub" data-media-sub>Sea Glass Sessions · I</div>
+    </div>
+    <button class="g-media__out" type="button" aria-label="Audio output" data-media-output>
+      <Icon name="headphones" />
+    </button>
+  </div>
+
+  <div
+    class="g-media__scrub"
+    data-media-scrub
+    role="slider"
+    tabindex="0"
+    aria-label="Playback position"
+    aria-valuemin="0"
+    aria-valuemax="204"
+    aria-valuenow="37"
+    aria-valuetext="0:37 of 3:24"
+  >
+    <span class="g-media__time" data-media-elapsed>0:37</span>
+    <div class="g-media__wave">
+      <svg viewBox="0 0 260 26" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave-rest" d="M54 13 L258 13"></path>
+        <path class="wave-done" d="M2 13 L48 13"></path>
+      </svg>
+      <span class="g-media__knob"></span>
+    </div>
+    <span class="g-media__time g-media__time--right" data-media-total>3:24</span>
+  </div>
+
+  <div class="g-media__controls">
+    <button class="g-media__ctl" type="button" aria-label="Previous track" data-media-prev>
+      <Icon name="skip-back" />
+    </button>
+    <button
+      class="g-media__play sg sg--white sg--button sg--ripple"
+      type="button"
+      aria-label="Play"
+      aria-pressed="false"
+      data-media-play
+    >
+      <Icon name="play" class="ic-play" />
+      <Icon name="pause" class="ic-pause" />
+    </button>
+    <button class="g-media__ctl" type="button" aria-label="Next track" data-media-next>
+      <Icon name="skip-forward" />
+    </button>
+  </div>
+
+  <script type="application/json" data-media-tracks set:html={JSON.stringify(tracks)}></script>
+</div>
