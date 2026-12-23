@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A tactile, pastel glass design system built from light, frost and real spring motion.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
